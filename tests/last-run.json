@@ -185,6 +185,71 @@
   "detail": ""
  },
  {
+  "name": "hero shows the house illustration with a title",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "hero price pill comes from the cheapest room",
+  "pass": true,
+  "detail": "From \u20b11,500 a night"
+ },
+ {
+  "name": "the whole house is visible in the phone hero",
+  "pass": true,
+  "detail": "[23, 26]"
+ },
+ {
+  "name": "hero pax stepper counts up",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "hero bar fills the full form and picks a room that fits 5 pax",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "hero bar writes the message straight away",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "hero bar scrolls the guest to the message",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "hero bar with check-out before check-in shows the error at the form",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "phone header shows a Menu button, not a row of links",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Menu opens a panel with the section links",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "tapping a menu link closes the menu and goes to the section",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Escape closes the menu",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "FAQ and Contact sections are removed",
+  "pass": true,
+  "detail": ""
+ },
+ {
   "name": "carousel starts at room 1 of 3",
   "pass": true,
   "detail": ""
@@ -395,26 +460,6 @@
   "detail": ""
  },
  {
-  "name": "FAQ answer opens when tapped",
-  "pass": true,
-  "detail": ""
- },
- {
-  "name": "FAQ explains rates are per room, not per head",
-  "pass": true,
-  "detail": ""
- },
- {
-  "name": "FAQ says nothing is paid on the website",
-  "pass": true,
-  "detail": ""
- },
- {
-  "name": "contact shows Messenger and call cards as pending in demo (no fake numbers)",
-  "pass": true,
-  "detail": ""
- },
- {
   "name": "every footer link points to a real section",
   "pass": true,
   "detail": ""
@@ -422,7 +467,7 @@
  {
   "name": "Back to top returns to the very top",
   "pass": true,
-  "detail": "scrollY=49"
+  "detail": "scrollY=46"
  },
  {
   "name": "footer has brand, Explore, Your stay and Contact columns",
@@ -447,7 +492,7 @@
  {
   "name": "keyboard reaches nav, rooms, directions and every form control",
   "pass": true,
-  "detail": "Pine Haven | Rooms | Inclusions | Location | FAQ | Contact | For owners | Ask about dates | See rooms and rates | Ask about your dates | room-list | Ask about this room | Ask about this room | Ask about this room | Get directions | room-couple | checkin | checkin | checkin | checkin | checkout | checkout | checkout | checkout | guests-minus | guests | guests-plus | name | notes | Write my message"
+  "detail": "Pine Haven | Rooms | Inclusions | Location | For owners | Ask about dates | q-checkin | q-checkin | q-checkin | q-checkin | q-checkout | q-checkout | q-checkout | q-checkout |  | q-pax |  | Ask about these dates | room-list | Ask about this room | Ask about this room | Ask about this room | Get directions | room-couple | checkin | checkin | checkin | checkin | checkout | checkout"
  },
  {
   "name": "every keyboard stop shows a visible focus ring",
@@ -495,7 +540,12 @@
   "detail": "none"
  },
  {
-  "name": "no JS: rooms, rules and contact readable",
+  "name": "no JS: hero, rooms, rules and footer contact readable",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "no JS: hero bar hidden, a plain 'See rooms and rates' button instead",
   "pass": true,
   "detail": ""
  },
@@ -505,7 +555,7 @@
   "detail": ""
  },
  {
-  "name": "no JS: nav links jump to sections",
+  "name": "no JS: the Menu still opens and its links jump to sections",
   "pass": true,
   "detail": ""
  },

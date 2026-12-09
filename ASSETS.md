@@ -6,11 +6,11 @@ Everything below is stored inside `index.html`. Nothing was copied from Hotel Ve
 
 | Image | Creator | Rights |
 |---|---|---|
-| Hillside scene with fog and a wooden house (hero) | Made for this project | Original work |
+| Hero scene: two-storey wooden transient house at dusk with balcony, string lights, lit windows, pines and misty ridges | Made for this project (drawn by a small Python script) | Original work, labelled "Illustration" |
 | Couple Room, Family Room and Group Suite illustrations | Made for this project (drawn by a small Python script) | Original work |
 | Area sketch, labelled "not a map" | Made for this project | Original work |
 | Tree-line edge above the footer | Made for this project | Original work |
-| Icons: Wi-Fi, shower, parking, pax, bed, linens, kitchen, Messenger, phone, transient house, hotel, Airbnb-style home, homestay, check marks, arrows | Made for this project | Original work. The Airbnb card uses a generic house icon, not Airbnb's logo. |
+| Icons: Wi-Fi, shower, parking, pax, bed, linens, kitchen, transient house, hotel, Airbnb-style home, homestay, check marks, arrows | Made for this project | Original work. The Airbnb card uses a generic house icon, not Airbnb's logo. |
 | Favicon (pine tree) | Made for this project | Original work |
 
 **Unfinished asset:** a real client needs real room photos. Before you use any photo, record its creator, where it came from, and written permission.
@@ -32,7 +32,7 @@ The OFL allows embedding these fonts in a web page. The licence texts are in `li
 
 All of these are examples:
 
-- Pine Haven and its rooms, rates, inclusions, rules and FAQ answers
+- Pine Haven and its rooms, rates, inclusions and rules
 - The travel times to Burnham Park, Session Road and SM City Baguio
 
 There is no real owner contact, address, map pin or review.

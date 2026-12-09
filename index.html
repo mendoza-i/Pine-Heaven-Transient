@@ -9,13 +9,13 @@
 
   File      index.html: the whole site in one file (HTML, CSS, JavaScript,
             illustrations and fonts). Upload this one file to publish.
-  Version   2.1, 9 December 2026
+  Version   2.2, 9 December 2026
   Made for  Transient houses, small hotels, Airbnb hosts and homestays.
   Purpose   Help transient guests (couples, families, barkadas) pick a room
             that fits their pax and budget, then send the owner one clear
             inquiry about their dates. No booking, payment or sending here.
   Sections  Header > Hero > Rooms > Inclusions and house rules > Location >
-            Ask about your dates (inquiry helper) > FAQ > Contact >
+            Ask about your dates (inquiry helper) >
             For owners (who this website is made for) > Footer > Bottom bar (phones). Search for "=== SECTION NAME ===" to jump.
   Editing   Room facts live on the room cards (data-capacity, data-rate).
             Contact details live in SITE_CONFIG at the top of the <script>.
@@ -170,131 +170,192 @@ a { color: var(--pine-2); text-underline-offset: 3px; }
 
 <!-- =================== HEADER =================== -->
 <style>
-.site-header {
-  position: relative; z-index: 20;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px;
-  padding: max(10px, env(safe-area-inset-top)) var(--pad-x) 6px;
-}
-.header-inner { display: contents; }
+.site-header { position: relative; z-index: 40; padding: max(8px, env(safe-area-inset-top)) var(--pad-x) 8px; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: var(--max); margin: 0 auto; }
 .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 600 1.3rem/1 var(--serif); color: var(--pine); text-decoration: none; }
 .brand svg { width: 15px; height: 30px; fill: var(--pine-2); }
-.site-header nav { order: 3; flex-basis: 100%; }
-.nav-list { display: flex; gap: 4px; margin: 0 calc(-1 * var(--pad-x)); padding: 0 var(--pad-x); list-style: none; overflow-x: auto; scrollbar-width: none; }
-.nav-list::-webkit-scrollbar { display: none; }
-.nav-list a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; background: rgba(255,255,255,.45); box-shadow: inset 0 0 0 1px rgba(30,59,46,.1); }
-.nav-list a:active { background: rgba(255,255,255,.8); }
-@media (min-width: 760px) {
-  .site-header { position: sticky; top: 0; padding-block: 10px; background: rgba(243, 235, 220, .72); -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); box-shadow: 0 1px 0 rgba(30,59,46,.08); }
-  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; max-width: var(--max); margin: 0 auto; }
-  .site-header nav { order: 0; flex-basis: auto; }
-  .nav-list { margin: 0; padding: 0; overflow: visible; }
-  .nav-list a { background: none; box-shadow: none; min-height: 44px; }
-  @media (hover: hover) { .nav-list a:hover { background: rgba(30,59,46,.07); } }
+.nav-inline, .header-cta { display: none !important; }
+.nav-list { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.nav-list a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; }
+@media (hover: hover) { .nav-list a:hover { background: rgba(30, 59, 46, .07); } }
+
+/* Phones: one Menu button that opens a frosted panel (works without JavaScript). */
+.menu { position: relative; }
+.menu > summary { list-style: none; }
+.menu > summary::-webkit-details-marker { display: none; }
+.menu .icon-close { display: none; }
+.menu[open] .icon-open { display: none; }
+.menu[open] .icon-close { display: block; }
+.menu-panel {
+  position: absolute; right: 0; top: calc(100% + 10px); width: min(290px, calc(100vw - 2 * var(--pad-x)));
+  display: grid; gap: 2px; padding: 8px; border-radius: 22px;
+  background: rgba(251, 247, 238, .9); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(30, 59, 46, .1), 0 24px 50px -20px rgba(18, 38, 28, .45);
+  transform-origin: top right;
+}
+@media (prefers-reduced-motion: no-preference) { .menu[open] .menu-panel { animation: menu-in .4s var(--spring); } }
+@keyframes menu-in { from { opacity: 0; transform: scale(.92) translateY(-6px); } to { opacity: 1; transform: none; } }
+.menu-panel a:not(.btn) { display: flex; align-items: center; min-height: 48px; padding: 0 14px; border-radius: 14px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.menu-panel a:not(.btn):active { background: rgba(30, 59, 46, .07); }
+.menu-panel .btn { margin-top: 6px; }
+@media (prefers-reduced-transparency: reduce) { .menu-panel { background: var(--paper); } }
+
+@media (min-width: 900px) {
+  .site-header { position: sticky; top: 0; padding-block: 10px; background: rgba(243, 235, 220, .74); -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); box-shadow: 0 1px 0 rgba(30, 59, 46, .08); }
+  .nav-inline { display: block !important; }
+  .header-cta { display: inline-flex !important; }
+  .menu { display: none; }
   html { scroll-padding-top: 76px; }
 }
 @media (prefers-reduced-transparency: reduce) { .site-header { background: var(--cream) !important; } }
 </style>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="#top" aria-label="Pine Haven, back to top">
+    <a class="brand" href="#top" aria-label="Pine Haven Transient House, back to top">
       <svg viewBox="0 0 20 40" aria-hidden="true"><path d="M10 0 18 20h-5l6 13H1l6-13H2Z"/><rect x="9" y="33" width="2" height="7"/></svg>
       Pine Haven
     </a>
-    <nav aria-label="Sections">
+    <nav class="nav-inline" aria-label="Sections">
       <ul class="nav-list">
         <li><a href="#rooms">Rooms</a></li>
         <li><a href="#stay">Inclusions</a></li>
         <li><a href="#location">Location</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#contact">Contact</a></li>
         <li><a href="#for-owners">For owners</a></li>
       </ul>
     </nav>
     <a class="btn btn-primary btn-small header-cta" href="#inquire">Ask about dates</a>
+    <details class="menu" id="menu">
+      <summary class="btn btn-glass icon-btn" aria-label="Menu">
+        <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </summary>
+      <nav class="menu-panel" aria-label="Menu">
+        <a href="#rooms">Rooms and rates</a>
+        <a href="#stay">Inclusions and house rules</a>
+        <a href="#location">Location</a>
+        <a href="#for-owners">For owners</a>
+        <a class="btn btn-primary btn-block" href="#inquire">Ask about dates</a>
+      </nav>
+    </details>
   </div>
 </header>
 
 <main id="main">
 
-<!-- =================== HERO =================== -->
+<!-- =================== HERO ===================
+     The house itself is the first thing guests see, with a date-and-pax bar to start an inquiry. -->
 <style>
-.hero { position: relative; }
-.hero-copy { position: relative; z-index: 1; max-width: calc(var(--max) + 2 * var(--pad-x)); margin: 0 auto; padding: 18px var(--pad-x) 0; }
-.hero h1 { max-width: 14ch; color: var(--pine); }
-.hero-lede { max-width: 36rem; font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--muted); }
-.hero-actions { display: grid; gap: 10px; margin-top: 6px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
-.chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--pine); background: rgba(255,255,255,.55); box-shadow: inset 0 0 0 1px rgba(30,59,46,.12); }
-.chip svg { width: 16px; height: 16px; fill: none; stroke: var(--pine-2); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.hero-art { position: relative; margin: -120px 0 0; pointer-events: none; }
-.hero-art svg { width: 100%; height: clamp(290px, 70vw, 520px); }
-.hero-art figcaption { position: absolute; right: var(--pad-x); bottom: 8px; font-size: 12px; color: var(--on-pine-muted); }
-@media (min-width: 560px) { .hero-actions { display: flex; flex-wrap: wrap; } }
+.hero { padding: 4px 10px 0; }
+.hero-media {
+  position: relative; isolation: isolate; overflow: hidden;
+  --hero-h: clamp(560px, 80svh, 700px);
+  max-width: var(--max); height: var(--hero-h); margin: 0 auto;
+  border-radius: 28px; background: #1E3B2E;
+  box-shadow: 0 30px 60px -36px rgba(18, 38, 28, .75);
+}
+/* The scene is wider than the screen. Phones and tablets centre the house; wide screens keep it on the right, beside the headline. */
+.hero-scene { position: absolute; top: 0; left: 50%; z-index: -2; height: 100%; width: calc(var(--hero-h) * 1600 / 940); min-width: 160%; max-width: none; transform: translateX(-67.2%); }
+.hero-media::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(to top, rgba(12, 26, 18, .94) 0%, rgba(12, 26, 18, .72) 24%, rgba(12, 26, 18, 0) 48%);
+}
+.hero-badges { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.glass-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; color: #FBF5E8; line-height: 1.2;
+  background: rgba(20, 40, 30, .35); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), inset 0 0 0 1px rgba(255, 255, 255, .14);
+}
+.glass-pill strong { font: 600 15px/1 var(--serif); }
+.hero-text { position: absolute; left: 20px; right: 20px; bottom: 92px; color: #FBF5E8; }
+.hero-place { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; font-size: 14px; font-weight: 600; color: #EADFC6; }
+.hero-place svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; }
+.hero h1 { max-width: 13ch; margin: 0; color: #FBF5E8; font-size: clamp(2.2rem, 6.4vw, 4.4rem); text-shadow: 0 2px 30px rgba(0, 0, 0, .3); }
+.hero-lede { display: none; max-width: 32rem; margin: 14px 0 0; font-size: 1.1rem; color: #DDE4D9; }
+
+/* The inquiry bar: overlaps the bottom of the picture, like hotel booking sites. */
+.quick {
+  position: relative; z-index: 2; display: grid; gap: 12px;
+  max-width: 1000px; margin: -66px 10px 0; padding: 16px;
+  border-radius: 24px; background: var(--paper);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(30, 59, 46, .08), 0 26px 50px -26px rgba(18, 38, 28, .6), 0 2px 6px rgba(18, 38, 28, .06);
+}
+.quick-dates { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.quick label { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.quick-row { display: grid; gap: 12px; }
+.quick-row .stepper input { flex: 1; width: auto; }
+.quick .stepper input { width: 64px; }
+.quick-note { margin: 10px auto 0; max-width: 1000px; padding: 0 16px; text-align: center; font-size: 13px; color: var(--muted); }
+@media (min-width: 560px) {
+  .hero-lede { display: block; } .hero-text { bottom: 100px; }
+  .hero-media { --hero-h: clamp(640px, 76svh, 780px); }
+  .quick-row { grid-template-columns: auto minmax(0, 1fr); align-items: end; }
+  .quick-row .stepper input { flex: none; width: 64px; }
+}
 @media (min-width: 900px) {
-  .hero { display: grid; }
-  .hero-copy, .hero-art { grid-area: 1 / 1; }
-  .hero-copy { width: 100%; padding-top: clamp(40px, 5vw, 72px); }
-  .hero-art { margin: 0; }
-  .hero-art svg { height: clamp(760px, 60vw, 880px); }
+  .hero { padding: 6px var(--pad-x) 0; }
+  .hero-media { --hero-h: clamp(600px, 72vh, 720px); }
+  .hero-scene { left: auto; right: 0; min-width: 100%; transform: none; }
+  .hero-media::after { background: linear-gradient(to top, rgba(12, 26, 18, .85) 0%, rgba(12, 26, 18, 0) 50%), linear-gradient(to right, rgba(12, 26, 18, .6) 0%, rgba(12, 26, 18, 0) 55%); }
+  .hero-badges { top: 22px; left: 24px; right: 24px; }
+  .hero-text { left: 56px; right: auto; bottom: 118px; max-width: 540px; }
+  .quick { grid-template-columns: minmax(0, 2fr) auto auto; align-items: end; gap: 16px; margin: -58px auto 0; padding: 14px 14px 14px 22px; border-radius: 30px; width: calc(100% - 96px); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .fog { animation: drift 38s ease-in-out infinite alternate; }
   .fog-near { animation-duration: 26s; animation-direction: alternate-reverse; }
 }
-@keyframes drift { from { transform: translateX(-60px); } to { transform: translateX(60px); } }
+@keyframes drift { from { transform: translateX(-50px); } to { transform: translateX(50px); } }
+@media (prefers-reduced-transparency: reduce) { .glass-pill { background: rgba(20, 40, 30, .85); } }
 </style>
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <h1 id="hero-title">A Baguio transient house for your family or barkada</h1>
-    <p class="hero-lede">Three private rooms good for 2, 4 or 6 pax, each with its own CR and hot shower. See the rates per room, then message the owner about your dates.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#rooms">See rooms and rates</a>
-      <a class="btn btn-glass" href="#inquire">Ask about your dates</a>
+  <div class="hero-media">
+    <svg class="hero-scene" viewBox="0 80 1600 940" preserveAspectRatio="xMidYMin slice" role="img" aria-labelledby="hero-scene-title"><title id="hero-scene-title">Illustration of Pine Haven at dusk: a two-storey wooden house with a balcony, string lights and warm lit windows, framed by tall pine trees, with misty mountain ridges behind</title><defs>
+<symbol id="hp" viewBox="0 0 100 140"><path d="M50 0 70 34H60L80 64H66L90 98H70L96 126H4L30 98H10L34 64H20L40 34H30Z"/><rect x="46" y="124" width="8" height="16"/></symbol>
+<linearGradient id="hs-sky" x1="0" y1="0" x2="0" y2="1"><stop offset=".08" stop-color="#8EA3A3"/><stop offset=".33" stop-color="#C6CDBF"/><stop offset=".5" stop-color="#E8D4AE"/></linearGradient>
+<radialGradient id="hs-sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FBE2A8" stop-opacity=".95"/><stop offset="1" stop-color="#F6D49A" stop-opacity="0"/></radialGradient>
+<linearGradient id="hs-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9774B"/><stop offset="1" stop-color="#83572F"/></linearGradient>
+<linearGradient id="hs-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7B0"/><stop offset="1" stop-color="#F2B95C"/></linearGradient>
+<radialGradient id="hs-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD98A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>
+<linearGradient id="hs-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A644C"/><stop offset="1" stop-color="#1E3B2E"/></linearGradient>
+</defs><rect width="1600" height="1020" fill="url(#hs-sky)"/><circle cx="1330" cy="330" r="320" fill="url(#hs-sun)"/><path d="M 0 360 C 160 320 307 300 453 318 S 693 280 853 300 1147 250 1307 286 1507 300 1600 290 V 1020 H 0 Z" fill="#A9B8AF"/><use href="#hp" x="111" y="326" width="18" height="26" fill="#9AAAA1"/><use href="#hp" x="165" y="324" width="16" height="22" fill="#9AAAA1"/><use href="#hp" x="1351" y="274" width="18" height="26" fill="#9AAAA1"/><use href="#hp" x="1406" y="286" width="14" height="20" fill="#9AAAA1"/><use href="#hp" x="925" y="278" width="16" height="22" fill="#9AAAA1"/><g class="fog"><path d="M -213 372 c 267 -24 507 10 800 -8 s 587 -30 880 -6 347 14 400 4 v 46 H -213 Z" fill="#F4EEE2" opacity=".7"/></g><path d="M 0 430 C 200 396 400 404 573 390 S 933 370 1093 392 1413 380 1600 404 V 1020 H 0 Z" fill="#7C968A"/><use href="#hp" x="65" y="384" width="30" height="44" fill="#6A877A"/><use href="#hp" x="120" y="382" width="26" height="38" fill="#6A877A"/><use href="#hp" x="320" y="366" width="26" height="38" fill="#6A877A"/><use href="#hp" x="1266" y="350" width="28" height="42" fill="#6A877A"/><use href="#hp" x="1321" y="352" width="24" height="36" fill="#6A877A"/><use href="#hp" x="1505" y="360" width="30" height="44" fill="#6A877A"/><g class="fog fog-near"><path d="M -213 446 c 320 -26 560 6 853 -10 s 640 -24 933 0 267 10 240 4 v 44 H -213 Z" fill="#F4EEE2" opacity=".55"/></g><path d="M 0 560 C 267 520 507 548 800 540 S 1333 520 1600 548 V 1020 H 0 Z" fill="url(#hs-ground)"/><g transform="translate(500 0)"><use href="#hp" x="285" y="390" width="90" height="170" fill="#2C5141"/><use href="#hp" x="810" y="366" width="100" height="190" fill="#2C5141"/><use href="#hp" x="360" y="426" width="70" height="130" fill="#33594A"/><use href="#hp" x="765" y="424" width="70" height="128" fill="#33594A"/><ellipse cx="600" cy="640" rx="260" ry="46" fill="url(#hs-glow)"/><g class="house"><rect x="362" y="470" width="92" height="130" fill="url(#hs-wood)"/><path d="M350 478 454 426V470H350Z" fill="#2E2620"/><rect x="382" y="500" width="48" height="48" rx="3" fill="url(#hs-glass)"/><path d="M406 500V548M382 524H430" stroke="#6E4527" stroke-width="4"/><rect x="450" y="390" width="320" height="210" fill="url(#hs-wood)"/><path d="M450 404H770M450 418H770M450 432H770M450 446H770M450 460H770M450 474H770M450 488H770M450 502H770M450 516H770M450 530H770M450 544H770M450 558H770M450 572H770M450 586H770" stroke="#76502D" stroke-width="2" opacity=".45"/><path d="M424 402 600 258 796 402 782 412 600 272 438 412Z" fill="#C9A27A"/><path d="M438 412 600 272 782 412 770 400 600 286 450 400Z" fill="#2E2620"/><path d="M450 400 600 286 770 400Z" fill="url(#hs-wood)"/><path d="M424 402 600 258 796 402" fill="none" stroke="#2E2620" stroke-width="12" stroke-linejoin="round"/><rect x="712" y="292" width="18" height="70" fill="#2E2620"/><circle cx="600" cy="352" r="70" fill="url(#hs-glow)"/><path d="M566 380V336L600 312 634 336V380Z" fill="url(#hs-glass)" stroke="#5C3B22" stroke-width="5"/><path d="M600 314V380M566 352H634" stroke="#5C3B22" stroke-width="4"/><circle cx="523" cy="428" r="62" fill="url(#hs-glow)"/><rect x="478" y="404" width="90" height="58" fill="url(#hs-glass)" stroke="#5C3B22" stroke-width="5"/><path d="M523 404V462" stroke="#5C3B22" stroke-width="4"/><circle cx="697" cy="428" r="62" fill="url(#hs-glow)"/><rect x="652" y="404" width="90" height="58" fill="url(#hs-glass)" stroke="#5C3B22" stroke-width="5"/><path d="M697 404V462" stroke="#5C3B22" stroke-width="4"/><rect x="436" y="460" width="348" height="12" fill="#5C3B22"/><path d="M440 436H780" stroke="#5C3B22" stroke-width="6"/><path d="M446 436V460M464 436V460M482 436V460M500 436V460M518 436V460M536 436V460M554 436V460M572 436V460M590 436V460M608 436V460M626 436V460M644 436V460M662 436V460M680 436V460M698 436V460M716 436V460M734 436V460M752 436V460M770 436V460" stroke="#6E4527" stroke-width="4"/><path d="M440 437Q497 458 554 437M554 437Q611 458 668 437M668 437Q725 458 782 437" fill="none" stroke="#3A2A20" stroke-width="1.5"/><circle cx="454" cy="443" r="3.6" fill="#FFE4A0"/><circle cx="474" cy="448" r="3.6" fill="#FFE4A0"/><circle cx="497" cy="450" r="3.6" fill="#FFE4A0"/><circle cx="520" cy="448" r="3.6" fill="#FFE4A0"/><circle cx="540" cy="443" r="3.6" fill="#FFE4A0"/><circle cx="568" cy="443" r="3.6" fill="#FFE4A0"/><circle cx="588" cy="448" r="3.6" fill="#FFE4A0"/><circle cx="611" cy="450" r="3.6" fill="#FFE4A0"/><circle cx="634" cy="448" r="3.6" fill="#FFE4A0"/><circle cx="654" cy="443" r="3.6" fill="#FFE4A0"/><circle cx="682" cy="443" r="3.6" fill="#FFE4A0"/><circle cx="702" cy="448" r="3.6" fill="#FFE4A0"/><circle cx="725" cy="450" r="3.6" fill="#FFE4A0"/><circle cx="748" cy="448" r="3.6" fill="#FFE4A0"/><circle cx="768" cy="443" r="3.6" fill="#FFE4A0"/><circle cx="515" cy="530" r="70" fill="url(#hs-glow)"/><rect x="470" y="490" width="90" height="78" fill="url(#hs-glass)" stroke="#5C3B22" stroke-width="5"/><path d="M515 490V568M470 529H560" stroke="#5C3B22" stroke-width="4"/><rect x="464" y="568" width="102" height="8" fill="#5C3B22"/><circle cx="705" cy="530" r="70" fill="url(#hs-glow)"/><rect x="660" y="490" width="90" height="78" fill="url(#hs-glass)" stroke="#5C3B22" stroke-width="5"/><path d="M705 490V568M660 529H750" stroke="#5C3B22" stroke-width="4"/><rect x="654" y="568" width="102" height="8" fill="#5C3B22"/><rect x="576" y="492" width="68" height="108" fill="#5C3B22"/><rect x="586" y="502" width="48" height="40" fill="url(#hs-glass)"/><circle cx="632" cy="556" r="3.5" fill="#F2C46B"/><rect x="568" y="482" width="84" height="8" fill="#3A2A20"/><rect x="356" y="598" width="420" height="16" fill="#7A7064"/><rect x="566" y="612" width="88" height="12" fill="#9A9083"/><rect x="556" y="622" width="108" height="12" fill="#8C8376"/></g><path d="M560 634H660L800 1020H420Z" fill="#B3A68F" opacity=".55"/><ellipse cx="400" cy="604" rx="44" ry="22" fill="#24473A"/><ellipse cx="470" cy="608" rx="30" ry="16" fill="#24473A"/><ellipse cx="735" cy="606" rx="38" ry="20" fill="#24473A"/><ellipse cx="800" cy="602" rx="46" ry="24" fill="#24473A"/></g><use href="#hp" x="-30" y="270" width="240" height="560" fill="#152C21"/><use href="#hp" x="175" y="500" width="150" height="350" fill="#152C21"/><use href="#hp" x="1470" y="230" width="260" height="600" fill="#152C21"/><use href="#hp" x="1370" y="470" width="160" height="380" fill="#152C21"/><path d="M 0 740 C 293 712 560 726 800 718 S 1307 706 1600 728 V 1020 H 0 Z" fill="#152C21"/></svg>
+    <div class="hero-badges">
+      <span class="glass-pill js-only" id="from-price" hidden></span>
+      <span class="glass-pill">Illustration</span>
     </div>
-    <ul class="chips" aria-label="Highlights">
-      <li class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9a5 5 0 0 1 5 5v1M14 10h8M15 14v2M18 14v3M21 14v2"/></svg>Own CR with hot shower</li>
-      <li class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg>Free Wi-Fi</li>
-      <li class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 17V7h3.5a3 3 0 0 1 0 6H10"/></svg>Limited parking</li>
-    </ul>
+    <div class="hero-text">
+      <p class="hero-place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Transient house in Baguio City</p>
+      <h1 id="hero-title">A Baguio transient house for your family or barkada</h1>
+      <p class="hero-lede">Three private rooms good for 2, 4 or 6 pax, each with its own CR and hot shower.</p>
+    </div>
   </div>
 
-  <figure class="hero-art">
-    <svg viewBox="0 -320 1440 840" preserveAspectRatio="xMidYMax slice" role="img" aria-labelledby="hero-art-title">
-      <title id="hero-art-title">Illustration of layered pine-covered ridges in morning fog, with a small wooden house and lit windows on the nearest hill</title>
-      <defs>
-        <symbol id="pine" viewBox="0 0 20 40"><path d="M10 0 18 20h-5l6 13H1l6-13H2Z"/><rect x="9" y="33" width="2" height="7"/></symbol>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#F3EBDC"/><stop offset="1" stop-color="#E4E7DC"/></linearGradient>
-        <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F6D9A0"/><stop offset="1" stop-color="#F6D9A0" stop-opacity="0"/></radialGradient>
-      </defs>
-      <rect y="-320" width="1440" height="840" fill="url(#sky)"/>
-      <circle cx="1110" cy="60" r="190" fill="url(#sun)"/>
-      <path d="M0 300C220 290 420 310 640 280S960 170 1140 190 1340 220 1440 210V520H0Z" fill="#C3CEC2"/>
-      <g fill="#B2C0B3"><use href="#pine" x="120" y="275" width="12" height="24"/><use href="#pine" x="140" y="280" width="10" height="20"/><use href="#pine" x="610" y="262" width="12" height="24"/><use href="#pine" x="1180" y="180" width="12" height="24"/></g>
-      <g class="fog"><path d="M-200 300c180-22 360 12 560-6s420-26 640-4 380 12 640-8v42H-200Z" fill="#F5F2EA" opacity=".75"/></g>
-      <path d="M0 345C220 330 420 350 620 320S900 260 1080 292 1320 270 1440 290V520H0Z" fill="#7F9B88"/>
-      <g fill="#6A8975"><use href="#pine" x="70" y="308" width="18" height="36"/><use href="#pine" x="96" y="300" width="22" height="44"/><use href="#pine" x="380" y="306" width="18" height="36"/><use href="#pine" x="404" y="298" width="22" height="44"/><use href="#pine" x="760" y="268" width="20" height="40"/><use href="#pine" x="786" y="274" width="16" height="32"/><use href="#pine" x="1230" y="262" width="20" height="40"/><use href="#pine" x="1258" y="270" width="16" height="32"/></g>
-      <g class="fog fog-near"><path d="M-200 330c220-26 400 6 620-10s460-22 700 2 360 10 520-6v40H-200Z" fill="#F5F2EA" opacity=".6"/></g>
-      <path d="M0 410C180 360 340 380 520 350S820 330 980 362 1280 380 1440 352V520H0Z" fill="#2F5643"/>
-      <g fill="#254A39"><use href="#pine" x="40" y="352" width="28" height="56"/><use href="#pine" x="74" y="340" width="34" height="68"/><use href="#pine" x="250" y="338" width="30" height="60"/><use href="#pine" x="1300" y="320" width="34" height="68"/><use href="#pine" x="1340" y="334" width="28" height="56"/><use href="#pine" x="1110" y="330" width="26" height="52"/></g>
-      <g transform="translate(860 268)">
-        <rect x="0" y="40" width="120" height="66" fill="#A2734A"/>
-        <path d="M0 52H120M0 66H120M0 80H120M0 94H120" stroke="#8A5F3B" stroke-width="2"/>
-        <path d="M-12 44 60 0l72 44Z" fill="#3A2A20"/>
-        <rect x="16" y="58" width="24" height="22" fill="#F2C46B"/><rect x="80" y="58" width="24" height="22" fill="#F2C46B"/>
-        <rect x="48" y="70" width="22" height="36" fill="#6E4527"/><rect x="88" y="6" width="10" height="26" fill="#3A2A20"/>
-      </g>
-      <g fill="#2F5643"><use href="#pine" x="820" y="290" width="36" height="72"/><use href="#pine" x="992" y="300" width="30" height="60"/></g>
-      <path d="M0 470C240 430 460 452 720 430S1180 420 1440 448V520H0Z" fill="#1E3B2E"/>
-    </svg>
-    <figcaption>Illustration of the house</figcaption>
-  </figure>
+  <form class="quick js-only" id="quick-form" novalidate aria-label="Ask about your dates">
+    <div class="quick-dates">
+      <div><label for="q-checkin">Check-in</label><input type="date" id="q-checkin"></div>
+      <div><label for="q-checkout">Check-out</label><input type="date" id="q-checkout"></div>
+    </div>
+    <div class="quick-row">
+      <div>
+        <label for="q-pax">Pax</label>
+        <div class="stepper">
+          <button type="button" class="btn btn-glass icon-btn" data-step="-1" data-for="q-pax" aria-label="One fewer pax"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+          <input type="number" id="q-pax" min="1" max="30" step="1" inputmode="numeric" placeholder="–">
+          <button type="button" class="btn btn-glass icon-btn" data-step="1" data-for="q-pax" aria-label="One more pax"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Ask about these dates</button>
+    </div>
+  </form>
+  <p class="quick-note js-only">We’ll pick a room that fits and write the message for you. The owner confirms availability. Nothing is booked here.</p>
+  <div class="no-js-only" style="max-width:var(--max);margin:16px auto 0"><a class="btn btn-primary btn-block" href="#rooms">See rooms and rates</a></div>
 </section>
 
 <!-- =================== ROOMS ===================
      Each room's facts live ONCE, on its card: data-name, data-capacity, data-rate.
      The script reads them for the room picker, the guest check and the bottom bar. -->
 <style>
-.rooms { background: var(--pine); color: var(--on-pine); padding: clamp(20px, 4vw, 48px) 0 var(--pad-y); }
+.rooms { background: var(--pine); color: var(--on-pine); margin-top: clamp(40px, 6vw, 72px); padding: var(--pad-y) 0; }
 .section-head { max-width: calc(var(--max) + 2 * var(--pad-x)); margin: 0 auto clamp(24px, 4vw, 40px); padding: 0 var(--pad-x); }
 .section-head p { max-width: 40rem; font-size: 1.05rem; color: var(--muted); margin: 0; }
 .rooms h2 { color: var(--on-pine); }
@@ -632,115 +693,6 @@ input:focus, input:focus-within, textarea:focus { outline: 3px solid rgba(138, 9
   </div>
 </section>
 
-<!-- =================== FAQ =================== -->
-<style>
-.faq { background: var(--mist); padding: var(--pad-y) 0; }
-.faq-list { display: grid; gap: 10px; max-width: calc(var(--max) + 2 * var(--pad-x)); margin: 0 auto; padding: 0 var(--pad-x); }
-.faq-item { width: 100%; max-width: 56rem; }
-.faq-item { background: var(--paper); border-radius: 18px; box-shadow: inset 0 0 0 1px var(--line); }
-.faq-item summary {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  min-height: 60px; padding: 16px 18px; border-radius: 18px;
-  font-weight: 600; font-size: 17px; line-height: 1.35; cursor: pointer; list-style: none;
-}
-.faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary:active { background: rgba(30, 59, 46, .04); }
-.faq-icon { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--mist); color: var(--pine); transition: transform .45s var(--spring); }
-.faq-icon svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
-.faq-item[open] .faq-icon { transform: rotate(45deg); }
-.faq-answer { padding: 0 18px 18px; color: var(--muted); }
-.faq-answer p { margin: 0; max-width: 46rem; }
-/* Smooth open/close in browsers that support animating to "auto" height. */
-@supports (interpolate-size: allow-keywords) {
-  .faq-item { interpolate-size: allow-keywords; }
-  .faq-item::details-content { block-size: 0; overflow: hidden; transition: block-size .4s var(--ease), content-visibility .4s allow-discrete; }
-  .faq-item[open]::details-content { block-size: auto; }
-}
-.faq-note { max-width: calc(var(--max) + 2 * var(--pad-x)); margin: 16px auto 0; padding: 0 var(--pad-x); font-size: 14px; color: var(--muted); }
-</style>
-<section class="faq" id="faq" aria-labelledby="faq-title">
-  <div class="section-head">
-    <h2 id="faq-title">Questions guests usually ask</h2>
-    <p>Quick answers before you message the owner.</p>
-  </div>
-  <div class="faq-list">
-    <details class="faq-item">
-      <summary>Is the rate per room or per person?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span></summary>
-      <div class="faq-answer"><p>Per room, per night. The rate covers everyone up to the room’s pax limit, so a Family Room for 4 costs the same whether 3 or 4 of you stay.</p></div>
-    </details>
-    <details class="faq-item">
-      <summary>We’re one more than the room allows. Can we still stay?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span></summary>
-      <div class="faq-answer"><p>Ask the owner first. Pax limits keep rooms comfortable and safe. For bigger groups, the owner can suggest the next room size or two rooms.</p></div>
-    </details>
-    <details class="faq-item">
-      <summary>Can we cook?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span></summary>
-      <div class="faq-answer"><p>Yes. There’s a shared kitchen with a stove, a rice cooker and basic utensils. Please clean up after cooking.</p></div>
-    </details>
-    <details class="faq-item">
-      <summary>Is there parking?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span></summary>
-      <div class="faq-answer"><p>There are only a few slots. Say you’re bringing a car in your message so the owner can tell you if a slot is free for your dates.</p></div>
-    </details>
-    <details class="faq-item">
-      <summary>Can we check in early or leave our bags?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span></summary>
-      <div class="faq-answer"><p>Early check-in depends on whether the room is ready. You can usually leave bags before check-in. Mention your arrival time in your message.</p></div>
-    </details>
-    <details class="faq-item">
-      <summary>How do we book and pay?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span></summary>
-      <div class="faq-answer"><p>Send your inquiry. The owner replies on Messenger with availability, your total and how the deposit works. Nothing is paid on this website.</p></div>
-    </details>
-  </div>
-  <p class="faq-note">Sample answers for this concept. A real owner would confirm each one.</p>
-</section>
-
-<!-- =================== CONTACT =================== -->
-<style>
-.contact { background: var(--pine); color: var(--on-pine); padding: var(--pad-y) 0 calc(var(--pad-y) + 40px); }
-.contact h2 { color: var(--on-pine); }
-.contact .section-head p { color: var(--on-pine-muted); }
-.contact-cards { display: grid; gap: 12px; max-width: calc(var(--max) + 2 * var(--pad-x)); margin: 0 auto; padding: 0 var(--pad-x); list-style: none; }
-.contact-card {
-  display: grid; align-content: start; gap: 6px; padding: 20px;
-  border-radius: var(--radius); background: rgba(255, 255, 255, .07);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 0 0 1px rgba(255, 255, 255, .1);
-}
-.contact-card h3 { margin: 6px 0 0; font-size: 1.25rem; color: var(--on-pine); }
-.contact-card p { margin: 0; color: var(--on-pine-muted); font-size: 16px; }
-.contact-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: rgba(255,255,255,.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
-.contact-icon svg { width: 22px; height: 22px; fill: none; stroke: var(--lamp); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.pending { justify-self: start; margin-top: 8px; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--on-pine); background: rgba(242, 196, 107, .16); box-shadow: inset 0 0 0 1px rgba(242, 196, 107, .4); }
-.contact-card .btn { justify-self: start; margin-top: 10px; }
-.contact-card a:not(.btn) { color: var(--on-pine); font-weight: 600; font-size: 18px; }
-@media (min-width: 760px) { .contact-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
-</style>
-<section class="contact on-dark" id="contact" aria-labelledby="contact-title">
-  <div class="section-head">
-    <h2 id="contact-title">Talk to the owner</h2>
-    <p>Most guests ask on Messenger. Send your inquiry first, so you only need one message.</p>
-  </div>
-  <ul class="contact-cards">
-    <li class="contact-card contact-demo-only" id="contact-demo">
-      <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3C7 3 3 6.7 3 11.2c0 2.6 1.3 4.9 3.4 6.4V21l3.1-1.7c.8.2 1.6.3 2.5.3 5 0 9-3.7 9-8.2S17 3 12 3z"/><path d="M7.5 13l3-3 2.5 2.5 3.5-3.5"/></svg></span>
-      <h3>Messenger</h3>
-      <p>The fastest way to reach the owner and get a reply about your dates.</p>
-      <span class="pending">Link added after owner approval</span>
-    </li>
-    <li class="contact-card contact-demo-only">
-      <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
-      <h3>Call or text</h3>
-      <p>For same-day questions, like directions when you’re already in Baguio.</p>
-      <span class="pending">Number added after owner approval</span>
-    </li>
-    <li class="contact-card">
-      <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
-      <h3>Write your inquiry</h3>
-      <p>Room, dates and pax in one message, ready to paste.</p>
-      <a class="btn btn-glass btn-small" href="#inquire">Ask about your dates</a>
-    </li>
-  </ul>
-  <ul class="contact-cards" id="contact-live" hidden></ul>
-  <noscript><p class="section-head">Live sites: copy the owner’s approved contact details into this block so they show without JavaScript.</p></noscript>
-</section>
-
 <!-- =================== FOR OWNERS: who this website is made for ===================
      The guest-facing page ends above. This band tells owners what the design is for. -->
 <style>
@@ -808,7 +760,7 @@ input:focus, input:focus-within, textarea:focus { outline: 3px solid rgba(138, 9
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Every room with its pax, beds and starting rate, so guests can compare before asking.</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>An inquiry helper that writes the guest’s message with room, dates and pax, so you get fewer back-and-forth questions.</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Guests message you directly. There’s no booking engine taking a commission.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Inclusions, house rules, FAQ and travel times, so the usual questions are answered up front.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A hero that shows your place, with dates and pax right on the first screen. Inclusions, house rules and travel times answer the usual questions up front.</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>One small file that’s cheap and easy to host and update.</span></li>
         </ul>
       </div>
@@ -879,7 +831,7 @@ input:focus, input:focus-within, textarea:focus { outline: 3px solid rgba(138, 9
           <li><a href="#rooms">Rooms and rates</a></li>
           <li><a href="#stay">Inclusions</a></li>
           <li><a href="#location">Location</a></li>
-          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#inquire">Ask about dates</a></li>
         </ul>
       </nav>
 
@@ -902,9 +854,11 @@ input:focus, input:focus-within, textarea:focus { outline: 3px solid rgba(138, 9
         </ul>
       </div>
 
-      <div class="footer-col footer-contact">
+      <div class="footer-col footer-contact" id="footer-contact">
         <h2>Contact</h2>
-        <ul class="footer-facts">
+        <!-- Live sites: the script replaces this list with the owner's approved Messenger, phone and email
+             from SITE_CONFIG. For visitors without JavaScript, also type them in here. -->
+        <ul class="footer-facts" id="contact-list">
           <li><span>Messenger</span><strong>Added after owner approval</strong></li>
           <li><span>Area</span><strong>Baguio City, Benguet</strong></li>
           <li><span>Exact pin</span><strong>Sent once you agree on your stay</strong></li>
@@ -1050,9 +1004,12 @@ const SITE_CONFIG = {
   const bar = $("#bottom-bar");
   const lowest = rooms.reduce((a, b) => (b.rate < a.rate ? b : a), rooms[0]);
   $("#bar-price").textContent = `${peso(lowest.rate)} / night`;
+  const fromPrice = $("#from-price");
+  fromPrice.textContent = `From ${peso(lowest.rate)} a night`;
+  fromPrice.hidden = false;
   if ("IntersectionObserver" in window) {
     const seen = new Map();
-    const watch = [$(".hero-actions"), $("#inquire"), $("#contact")];
+    const watch = [$("#quick-form"), $("#inquire"), $("#for-owners")];
     const barObserver = new IntersectionObserver((entries) => {
       entries.forEach((en) => seen.set(en.target, en.isIntersecting));
       const heroVisible = seen.get(watch[0]);
@@ -1125,6 +1082,40 @@ const SITE_CONFIG = {
   $("#guests-minus").addEventListener("click", () => stepGuests(-1));
   $("#guests-plus").addEventListener("click", () => stepGuests(1));
 
+  /* ---------- Hero bar: dates and pax → the full inquiry form ---------- */
+  const quick = $("#quick-form");
+  const qIn = $("#q-checkin"), qOut = $("#q-checkout"), qPax = $("#q-pax");
+  qIn.min = checkin.min;
+  qIn.addEventListener("change", () => {
+    const d = parseLocalDate(qIn.value);
+    if (d) { const next = new Date(d); next.setDate(next.getDate() + 1); qOut.min = toInputValue(next); } else { qOut.min = ""; }
+  });
+  quick.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => {
+    const now = parseInt(qPax.value, 10);
+    const next = Number.isInteger(now) ? now + Number(b.dataset.step) : 1;
+    qPax.value = Math.max(1, Math.min(30, next));
+  }));
+  quick.addEventListener("submit", (e) => {
+    e.preventDefault();
+    // Copy the bar into the full form, choosing the smallest room that fits the group.
+    checkin.value = qIn.value;
+    checkin.dispatchEvent(new Event("change"));
+    checkout.value = qOut.value;
+    guests.value = qPax.value;
+    const n = parseInt(qPax.value, 10);
+    const fit = Number.isInteger(n) && n > 0 ? roomThatFits(n) : null;
+    if (fit) setRoom(fit.id);
+    form.requestSubmit();
+    const target = lastSubmitOk ? $("#preview") : $("#inquire");
+    target.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
+  });
+
+  /* ---------- Phone menu: close it after a link is tapped ---------- */
+  const menu = $("#menu");
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { menu.open = false; }));
+  document.addEventListener("click", (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
+
   /* ---------- Validation ---------- */
   const markInvalid = (inputs, bad) => inputs.forEach((i) => i.setAttribute("aria-invalid", bad ? "true" : "false"));
   const validateDates = () => {
@@ -1158,7 +1149,7 @@ const SITE_CONFIG = {
       return show(para(`The ${room.name} is good for up to ${room.capacity} pax. For ${n} pax, the ${better.name} fits (good for ${better.capacity}).`), b);
     }
     const a = document.createElement("a");
-    a.href = "#contact"; a.className = "btn btn-glass btn-small"; a.textContent = "See contact options";
+    a.href = "#footer-contact"; a.className = "btn btn-glass btn-small"; a.textContent = "See contact options";
     return show(para(`Our largest room, the ${largestRoom.name}, is good for ${largestRoom.capacity} pax. For ${n} pax, ask the owner about booking more than one room.`), a);
   };
 
@@ -1178,10 +1169,12 @@ const SITE_CONFIG = {
     return lines.join("\n");
   };
 
+  let lastSubmitOk = false;
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const dates = validateDates(), people = validateGuests();
-    if (!dates.ok || !people.ok) { (dates.ok ? people.focus : dates.focus).focus(); return; }
+    lastSubmitOk = dates.ok && people.ok;
+    if (!lastSubmitOk) { (dates.ok ? people.focus : dates.focus).focus(); return; }
     message.value = buildMessage(selectedRoom(), dates, people.count);
     previewEmpty.hidden = true; previewReady.hidden = false;
     message.style.height = "auto"; message.style.height = message.scrollHeight + 4 + "px";
@@ -1219,8 +1212,8 @@ const SITE_CONFIG = {
 
     const items = [];
     const addItem = (label, text, href, external) => {
-      const li = document.createElement("li"); li.className = "contact-card";
-      const span = document.createElement("h3"); span.textContent = label;
+      const li = document.createElement("li");
+      const span = document.createElement("span"); span.textContent = label;
       const link = document.createElement("a"); link.href = href; link.textContent = text;
       if (external) { link.target = "_blank"; link.rel = "noopener"; }
       li.append(span, link); items.push(li);
@@ -1229,11 +1222,9 @@ const SITE_CONFIG = {
     // Show the number and address as text too: tel: and mailto: links don't work everywhere.
     if (live.phone) addItem("Phone", live.phone, "tel:" + live.phone.replace(/[^\d+]/g, ""), false);
     if (live.email) addItem("Email", live.email, "mailto:" + live.email, false);
-    const contactLive = $("#contact-live");
-    document.querySelectorAll(".contact-demo-only").forEach((el) => { el.hidden = true; });
-    if (items.length) { contactLive.replaceChildren(...items); }
-    else { const li = document.createElement("li"); li.className = "contact-card"; li.textContent = "Contact details are being set up. Please check back soon."; contactLive.replaceChildren(li); }
-    contactLive.hidden = false;
+    const contactList = $("#contact-list");
+    if (items.length) { contactList.replaceChildren(...items); }
+    else { const li = document.createElement("li"); li.innerHTML = "<span>Contact</span><strong>Details are being set up. Please check back soon.</strong>"; contactList.replaceChildren(li); }
 
     const directions = $("[data-directions]");
     if (live.mapsUrl) {

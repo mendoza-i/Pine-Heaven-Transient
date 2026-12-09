@@ -117,6 +117,37 @@ with sync_playwright() as p:
     page.evaluate("window.scrollTo(0, document.querySelector('#inquire').offsetTop)"); page.wait_for_timeout(500)
     check("bottom bar hides when the inquiry form is on screen", "is-hidden" in page.get_attribute("#bottom-bar", "class"))
 
+    # Hero showcase and inquiry bar
+    fresh(page)
+    check("hero shows the house illustration with a title", page.locator(".hero-scene title").count() == 1 and page.is_visible(".hero-scene .house"))
+    check("hero price pill comes from the cheapest room", page.text_content("#from-price") == "From ₱1,500 a night", page.text_content("#from-price"))
+    hb = page.evaluate("(() => { const m = document.querySelector('.hero-media').getBoundingClientRect(); const h = document.querySelector('.hero-scene .house').getBoundingClientRect(); return [h.left - m.left, m.right - h.right]; })()")
+    check("the whole house is visible in the phone hero", hb[0] >= 0 and hb[1] >= 0, str([round(x) for x in hb]))
+    qa, qb = today + timedelta(days=20), today + timedelta(days=22)
+    page.fill("#q-checkin", iso(qa)); page.fill("#q-checkout", iso(qb))
+    for _ in range(5): page.click("#quick-form [data-step='1']")
+    check("hero pax stepper counts up", page.input_value("#q-pax") == "5")
+    page.click("#quick-form button[type=submit]"); page.wait_for_timeout(1200)
+    qmsg = page.input_value("#message")
+    check("hero bar fills the full form and picks a room that fits 5 pax", room_of(page) == "group" and page.input_value("#guests") == "5" and page.input_value("#checkin") == iso(qa))
+    check("hero bar writes the message straight away", page.is_visible("#preview-ready") and f"{qa.day} {qa.strftime('%b')} {qa.year}" in qmsg and "Guests: 5 pax" in qmsg)
+    check("hero bar scrolls the guest to the message", page.evaluate("(() => { const r = document.getElementById('preview').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; })()"))
+    fresh(page)
+    page.fill("#q-checkin", iso(qb)); page.fill("#q-checkout", iso(qa))
+    page.click("#quick-form button[type=submit]"); page.wait_for_timeout(1200)
+    check("hero bar with check-out before check-in shows the error at the form", page.is_visible("#dates-error") and "after check-in" in page.text_content("#dates-error"))
+
+    # Phone menu
+    fresh(page)
+    check("phone header shows a Menu button, not a row of links", page.is_visible("#menu summary") and page.is_hidden(".nav-inline"))
+    page.click("#menu summary"); page.wait_for_timeout(500)
+    check("Menu opens a panel with the section links", page.is_visible(".menu-panel") and page.locator(".menu-panel a").count() == 5)
+    page.click(".menu-panel >> text=Location"); page.wait_for_timeout(1200)
+    check("tapping a menu link closes the menu and goes to the section", not page.evaluate("document.getElementById('menu').open") and page.url.endswith("#location"))
+    page.click("#menu summary"); page.keyboard.press("Escape")
+    check("Escape closes the menu", not page.evaluate("document.getElementById('menu').open"))
+    check("FAQ and Contact sections are removed", page.locator("#faq").count() == 0 and page.locator("#contact").count() == 0)
+
     # Carousel
     fresh(page)
     check("carousel starts at room 1 of 3", page.text_content("#carousel-count") == "Room 1 of 3" and page.is_disabled("#prev-room"))
@@ -177,7 +208,7 @@ with sync_playwright() as p:
     check("'Switch to' changes the room and clears the error", room_of(page) == "family" and page.is_hidden("#guests-error"))
     fill_form(page, "family", "", "", "9")
     gerr = page.text_content("#guests-error")
-    check("group bigger than every room is pointed to the owner", "largest room" in gerr and page.is_visible("#guests-error a[href='#contact']"))
+    check("group bigger than every room is pointed to the owner", "largest room" in gerr and page.is_visible("#guests-error a[href='#footer-contact']"))
     for bad in ["0", "-2", "2.5"]:
         fill_form(page, "family", "", "", bad)
         check(f"guest count '{bad}' is refused", page.is_visible("#guests-error"))
@@ -214,14 +245,8 @@ with sync_playwright() as p:
     check("demo directions: no map pin, explains why", "no real place" in page.text_content(".directions details") and page.locator("a[href*='map']").count() == 0)
     check("no JS errors during the journey", not errors, "; ".join(errors))
 
-    # FAQ, contact and footer
+    # Footer
     fresh(page)
-    page.click("#faq summary >> nth=0"); page.wait_for_timeout(600)
-    check("FAQ answer opens when tapped", page.is_visible("#faq .faq-item >> nth=0 >> .faq-answer"))
-    check("FAQ explains rates are per room, not per head", "Per room, per night" in page.text_content("#faq"))
-    check("FAQ says nothing is paid on the website", "Nothing is paid on this website" in page.text_content("#faq"))
-    check("contact shows Messenger and call cards as pending in demo (no fake numbers)",
-          page.locator("#contact .pending").count() == 2 and not re.search(r"\+?63\s?9\d{2}|09\d{9}", page.inner_text("#contact")))
     links = page.evaluate("[...document.querySelectorAll('.site-footer a[href^=\"#\"]')].map(a => a.getAttribute('href'))")
     missing = [h for h in links if h != "#top" and not page.locator(h).count()]
     check("every footer link points to a real section", len(links) >= 6 and not missing, ", ".join(missing))
@@ -255,7 +280,7 @@ with sync_playwright() as p:
         if info["tag"] == "BODY": break
         seen.append(info["label"])
         if not info["ring"]: no_ring.append(info["label"])
-    need = ["Rooms", "Ask about this room", "Get directions", "room-couple", "checkin", "checkout", "guests-minus", "guests", "guests-plus", "name", "notes", "Write my message", "Is the rate per room", "Back to top"]
+    need = ["Rooms", "Ask about this room", "Get directions", "room-couple", "checkin", "checkout", "guests-minus", "guests", "guests-plus", "name", "notes", "Write my message", "q-checkin", "q-pax", "Back to top"]
     check("keyboard reaches nav, rooms, directions and every form control", all(any(x == s or x in s for s in seen) for x in need), " | ".join(seen[:30]))
     check("every keyboard stop shows a visible focus ring", not no_ring, ", ".join(no_ring))
     page.focus("#room-couple"); page.keyboard.press("ArrowRight")
@@ -290,11 +315,14 @@ with sync_playwright() as p:
     ctx.close()
 
     # ---------------- Without JavaScript ----------------
-    ctx = browser.new_context(java_script_enabled=False, viewport={"width": 390, "height": 844}); page = ctx.new_page(); fresh(page)
-    check("no JS: rooms, rules and contact readable", page.is_visible(".room-list") and page.is_visible(".rules") and page.is_visible("#contact"))
+    # (Reduced motion here only because Playwright can't judge "stable" for a CSS-animated element with JavaScript off.)
+    ctx = browser.new_context(java_script_enabled=False, reduced_motion="reduce", viewport={"width": 390, "height": 844}); page = ctx.new_page(); fresh(page)
+    check("no JS: hero, rooms, rules and footer contact readable", page.is_visible(".hero-media") and page.is_visible(".room-list") and page.is_visible(".rules") and page.is_visible("#footer-contact"))
+    check("no JS: hero bar hidden, a plain 'See rooms and rates' button instead", page.is_hidden("#quick-form") and page.is_visible(".hero >> text=See rooms and rates"))
     check("no JS: plain fallback replaces the helper, no bottom bar", page.is_visible(".inquire-fallback") and page.is_hidden(".inquire-grid") and page.is_hidden("#bottom-bar"))
-    page.click(".nav-list >> text=Location"); page.wait_for_timeout(1200)
-    check("no JS: nav links jump to sections", page.url.endswith("#location"))
+    page.click("#menu summary"); page.wait_for_timeout(300)
+    page.click(".menu-panel >> text=Location"); page.wait_for_timeout(1200)
+    check("no JS: the Menu still opens and its links jump to sections", page.url.endswith("#location"))
     page.evaluate("document.querySelector('.directions summary').click()")
     check("no JS: directions explanation opens", page.is_visible(".directions details p"))
     page.evaluate("document.querySelector('[data-room-cta=family]').click()"); page.wait_for_timeout(300)
@@ -316,7 +344,7 @@ with sync_playwright() as p:
     fill_form(pg, "couple", "", "", "2")
     check("live, nothing configured: no Messenger button", pg.is_hidden("#messenger-link"))
     check("live, nothing configured: no directions button", pg.is_hidden("[data-directions]"))
-    check("live, nothing configured: contact says 'being set up', no links", "being set up" in pg.text_content("#contact-live") and pg.locator("#contact-live a").count() == 0)
+    check("live, nothing configured: contact says 'being set up', no links", "being set up" in pg.text_content("#contact-list") and pg.locator("#contact-list a").count() == 0)
     c.close()
 
     c, pg = live_page(with_config("live", "https://m.me/test-page-example", "+63 912 345 6789", "owner@example.com", "https://maps.example.com/test-pin"))
@@ -325,18 +353,18 @@ with sync_playwright() as p:
           pg.get_attribute("#messenger-link", "href") == "https://m.me/test-page-example" and pg.get_attribute("#messenger-link", "target") == "_blank")
     pg.click("#copy-btn"); pg.wait_for_timeout(200)
     check("live, configured: copy status says to paste in Messenger", "Open Messenger" in pg.text_content("#copy-status"))
-    hrefs = pg.evaluate("[...document.querySelectorAll('#contact-live a')].map(a => a.getAttribute('href'))")
+    hrefs = pg.evaluate("[...document.querySelectorAll('#contact-list a')].map(a => a.getAttribute('href'))")
     check("live, configured: Messenger, tel and mailto contact links", hrefs == ["https://m.me/test-page-example", "tel:+639123456789", "mailto:owner@example.com"], str(hrefs))
-    check("live, configured: phone also shown as text", "+63 912 345 6789" in pg.text_content("#contact-live"))
+    check("live, configured: phone also shown as text", "+63 912 345 6789" in pg.text_content("#contact-list"))
     check("live, configured: directions uses the approved pin", pg.get_attribute("[data-directions] a", "href") == "https://maps.example.com/test-pin")
     check("live, configured: demo note hidden", pg.is_hidden("#demo-note"))
     c.close()
 
     c, pg = live_page(with_config("live", "javascript:alert(1)", "call me", "not-an-email", "http://insecure.example.com"))
-    check("live, unsafe values are all rejected", pg.locator("#contact-live a").count() == 0 and pg.is_hidden("[data-directions]"))
+    check("live, unsafe values are all rejected", pg.locator("#contact-list a").count() == 0 and pg.is_hidden("[data-directions]"))
     c.close()
     c, pg = live_page(with_config("Live", "https://m.me/test-page-example"))
-    check("a typo in mode falls back to demo", pg.is_visible("#contact-demo") and pg.is_hidden("#contact-live"))
+    check("a typo in mode falls back to demo", "Added after owner approval" in pg.text_content("#contact-list") and pg.locator("#contact-list a").count() == 0)
     c.close()
 
     # ---------------- Content consistency ----------------
