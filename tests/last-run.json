@@ -1,0 +1,527 @@
+[
+ {
+  "name": "[360px] no horizontal page overflow",
+  "pass": true,
+  "detail": "scrollWidth=360"
+ },
+ {
+  "name": "[360px] nothing pokes outside the screen",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "[360px] every tap target is at least 44px tall",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "[360px] no clipped buttons, headings, chips or prices",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "[360px] no console errors",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "[360px] no failed network requests (single file)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "[390px] no horizontal page overflow",
+  "pass": true,
+  "detail": "scrollWidth=390"
+ },
+ {
+  "name": "[390px] nothing pokes outside the screen",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "[390px] every tap target is at least 44px tall",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "[390px] no clipped buttons, headings, chips or prices",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "[390px] no console errors",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "[390px] no failed network requests (single file)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "[768px] no horizontal page overflow",
+  "pass": true,
+  "detail": "scrollWidth=768"
+ },
+ {
+  "name": "[768px] nothing pokes outside the screen",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "[768px] every tap target is at least 44px tall",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "[768px] no clipped buttons, headings, chips or prices",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "[768px] no console errors",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "[768px] no failed network requests (single file)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "[1440px] no horizontal page overflow",
+  "pass": true,
+  "detail": "scrollWidth=1440"
+ },
+ {
+  "name": "[1440px] nothing pokes outside the screen",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "[1440px] every tap target is at least 44px tall",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "[1440px] no clipped buttons, headings, chips or prices",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "[1440px] no console errors",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "[1440px] no failed network requests (single file)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "the page makes no requests besides itself (fonts, images, CSS, JS all inside)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "no top demo banner",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "footer says it's a portfolio concept",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "noindex meta present",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "check-in can't be set before today",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "bottom bar hidden at the top of the page",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "bottom bar appears after scrolling past the hero",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "bottom bar price comes from the cheapest room card",
+  "pass": true,
+  "detail": "\u20b11,500 / night"
+ },
+ {
+  "name": "bottom bar hides when the inquiry form is on screen",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "carousel starts at room 1 of 3",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Next shows room 2",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Next again shows room 3 and disables Next",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Previous goes back to room 2",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Left arrow key moves the carousel",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "cards snap one at a time when swiped",
+  "pass": true,
+  "detail": "x mandatory"
+ },
+ {
+  "name": "'family' card button selects that room and focuses it",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "'group' card button selects that room and focuses it",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "'couple' card button selects that room and focuses it",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "guest can change the room; the pill slides to it",
+  "pass": true,
+  "detail": "matrix(1, 0, 0, 1, 101, 0)"
+ },
+ {
+  "name": "room hint shows capacity and says the rate is a sample",
+  "pass": true,
+  "detail": "Family Room: sleeps up to 4. Sample rate from \u20b12,600 a night; the owner confirms your total."
+ },
+ {
+  "name": "+ button counts up from empty (1, 2, 3)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "\u2212 button counts down",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "\u2212 never goes below 1",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "check-out before check-in is refused clearly",
+  "pass": true,
+  "detail": "Check-out must be at least one day after check-in."
+ },
+ {
+  "name": "no message while dates are invalid",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "the bad field is marked invalid",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "same-day check-out is refused",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "past check-in is refused",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "check-in only asks for check-out too",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "check-out only asks for check-in too",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "check-in today is allowed",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "too many guests: explains and suggests a room that fits",
+  "pass": true,
+  "detail": "The Couple Room sleeps up to 2. For 3 guests, the Family Room fits (sleeps 4).Switch to the Family Room"
+ },
+ {
+  "name": "'Switch to' changes the room and clears the error",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "group bigger than every room is pointed to the owner",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "guest count '0' is refused",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "guest count '-2' is refused",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "guest count '2.5' is refused",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "valid inputs write the message",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "exact check-in date, no day shift",
+  "pass": true,
+  "detail": "Check-in: Sat, 19 Dec 2026"
+ },
+ {
+  "name": "check-out date and 2 nights",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "guests, notes and name included",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "the whole message shows without scrolling the box",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "no 'booking confirmed' language",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "every rate is labelled as a sample",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Copy puts the message on the clipboard",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "copy status says nothing was sent",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "demo: note shown, no Messenger or Share button",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "if copying is blocked, the text is selected with instructions",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "no dates gives a 'not set yet' message",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "demo directions: no map pin, explains why",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "no JS errors during the journey",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "[Pacific/Kiritimati] message dates match what was picked",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "[America/Los_Angeles] message dates match what was picked",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "[Pacific/Pago_Pago] message dates match what was picked",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "keyboard reaches nav, rooms, directions and every form control",
+  "pass": true,
+  "detail": "Pine Haven | Rooms | What\u2019s included | Location | Contact | Ask about dates | See the rooms | Ask about your dates | room-list | Ask about this room | Ask about this room | Ask about this room | Get directions | room-couple | checkin | checkin | checkin | checkin | checkout | checkout | checkout | checkout | guests-minus | guests | guests-plus | name | notes | Write my message"
+ },
+ {
+  "name": "every keyboard stop shows a visible focus ring",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "arrow keys move between rooms in the picker",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Enter on 'Ask about this room' selects the room",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "every illustration has a title for screen readers",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "axe-core desktop: no WCAG 2 A/AA or best-practice violations",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "axe-core phone: no WCAG 2 A/AA or best-practice violations",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "fog animation off for reduced-motion users",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "button spring transition off for reduced-motion users",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "glass buttons turn solid for reduced-transparency users",
+  "pass": true,
+  "detail": "none"
+ },
+ {
+  "name": "no JS: rooms, rules and contact readable",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "no JS: plain fallback replaces the helper, no bottom bar",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "no JS: nav links jump to sections",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "no JS: directions explanation opens",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "no JS: room button goes to the inquiry section",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "live, nothing configured: no Messenger button",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "live, nothing configured: no directions button",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "live, nothing configured: contact says 'being set up', no links",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "live, configured: Messenger link opens the configured URL in a new tab",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "live, configured: copy status says to paste in Messenger",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "live, configured: Messenger, tel and mailto contact links",
+  "pass": true,
+  "detail": "['https://m.me/test-page-example', 'tel:+639123456789', 'mailto:owner@example.com']"
+ },
+ {
+  "name": "live, configured: phone also shown as text",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "live, configured: directions uses the approved pin",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "live, configured: demo note hidden",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "live, unsafe values are all rejected",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "a typo in mode falls back to demo",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "each card's visible price, size and name match its data- attributes",
+  "pass": true,
+  "detail": ""
+ }
+]
