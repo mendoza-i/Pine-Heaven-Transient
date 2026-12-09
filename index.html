@@ -2,10 +2,30 @@
 <html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
+<!--
+  ==========================================================================
+  PINE HAVEN TRANSIENT HOUSE — website
+  Baguio City, Philippines (portfolio concept, not a real property)
+
+  File      index.html: the whole site in one file (HTML, CSS, JavaScript,
+            illustrations and fonts). Upload this one file to publish.
+  Version   2.1, 9 December 2026
+  Made for  Transient houses, small hotels, Airbnb hosts and homestays.
+  Purpose   Help transient guests (couples, families, barkadas) pick a room
+            that fits their pax and budget, then send the owner one clear
+            inquiry about their dates. No booking, payment or sending here.
+  Sections  Header > Hero > Rooms > Inclusions and house rules > Location >
+            Ask about your dates (inquiry helper) > FAQ > Contact >
+            For owners (who this website is made for) > Footer > Bottom bar (phones). Search for "=== SECTION NAME ===" to jump.
+  Editing   Room facts live on the room cards (data-capacity, data-rate).
+            Contact details live in SITE_CONFIG at the top of the <script>.
+            Full guide: README.md
+  ==========================================================================
+-->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pine Haven, a transient house in Baguio</title>
-<meta name="claude:search" content="A one-page website for a small transient house in Baguio, Philippines, built mobile first. Guests swipe through three rooms, check what's included and nearby, then use a helper that writes an inquiry message to copy. Warm cream and deep pine green, an illustrated mountain scene, and Apple-style glass buttons. A portfolio concept of a guesthouse or homestay site.">
-<meta name="description" content="Three private rooms for 2, 4 or 6 guests in Baguio. Compare the rooms, see what's included, and write a clear message to the owner about your dates. A web design portfolio concept.">
+<title>Pine Haven Transient House, Baguio City</title>
+<meta name="claude:search" content="A one-page website for a transient house in Baguio, Philippines, built mobile first for families and barkadas. Guests swipe through three rooms, check what's included and nearby, then use a helper that writes an inquiry message to copy. Warm cream and deep pine green, an illustrated mountain scene, and Apple-style glass buttons. A portfolio concept of a guesthouse or homestay site.">
+<meta name="description" content="Transient house in Baguio City with three private rooms good for 2, 4 or 6 pax, each with its own CR and hot shower. See room rates, inclusions and house rules, then message the owner about your dates. A web design portfolio concept.">
 <!-- Portfolio concept: keeps it out of search results. Remove only for an approved real business. -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F3EBDC">
@@ -70,9 +90,9 @@ a { color: var(--pine-2); text-underline-offset: 3px; }
 @font-face { font-family: "Figtree"; font-weight: 600; font-display: block; src: url(data:font/woff2;base64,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) format("woff2"); }
 </style>
 </head>
-<body>
+<body id="top">
 
-<!-- ================= BUTTONS (shared by every section) ================= -->
+<!-- =================== BUTTONS (shared by every section) =================== -->
 <style>
 /* Base: pill shape, 48px tall (easy to tap), springy press. */
 .btn {
@@ -148,7 +168,7 @@ a { color: var(--pine-2); text-underline-offset: 3px; }
 }
 </style>
 
-<!-- ================= HEADER ================= -->
+<!-- =================== HEADER =================== -->
 <style>
 .site-header {
   position: relative; z-index: 20;
@@ -183,18 +203,20 @@ a { color: var(--pine-2); text-underline-offset: 3px; }
     <nav aria-label="Sections">
       <ul class="nav-list">
         <li><a href="#rooms">Rooms</a></li>
-        <li><a href="#stay">What’s included</a></li>
+        <li><a href="#stay">Inclusions</a></li>
         <li><a href="#location">Location</a></li>
+        <li><a href="#faq">FAQ</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li><a href="#for-owners">For owners</a></li>
       </ul>
     </nav>
     <a class="btn btn-primary btn-small header-cta" href="#inquire">Ask about dates</a>
   </div>
 </header>
 
-<main id="top">
+<main id="main">
 
-<!-- ================= HERO ================= -->
+<!-- =================== HERO =================== -->
 <style>
 .hero { position: relative; }
 .hero-copy { position: relative; z-index: 1; max-width: calc(var(--max) + 2 * var(--pad-x)); margin: 0 auto; padding: 18px var(--pad-x) 0; }
@@ -223,16 +245,16 @@ a { color: var(--pine-2); text-underline-offset: 3px; }
 </style>
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-copy">
-    <h1 id="hero-title">A quiet room in Baguio’s pines, sized for your group</h1>
-    <p class="hero-lede">Three private rooms for 2, 4 or 6 guests. Compare beds and rates here, then send the owner one clear message about your dates.</p>
+    <h1 id="hero-title">A Baguio transient house for your family or barkada</h1>
+    <p class="hero-lede">Three private rooms good for 2, 4 or 6 pax, each with its own CR and hot shower. See the rates per room, then message the owner about your dates.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#rooms">See the rooms</a>
+      <a class="btn btn-primary" href="#rooms">See rooms and rates</a>
       <a class="btn btn-glass" href="#inquire">Ask about your dates</a>
     </div>
     <ul class="chips" aria-label="Highlights">
-      <li class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9a5 5 0 0 1 5 5v1M14 10h8M15 14v2M18 14v3M21 14v2"/></svg>Hot shower in every room</li>
-      <li class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg>Wi-Fi</li>
-      <li class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 17V7h3.5a3 3 0 0 1 0 6H10"/></svg>Parking, ask first</li>
+      <li class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9a5 5 0 0 1 5 5v1M14 10h8M15 14v2M18 14v3M21 14v2"/></svg>Own CR with hot shower</li>
+      <li class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg>Free Wi-Fi</li>
+      <li class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 17V7h3.5a3 3 0 0 1 0 6H10"/></svg>Limited parking</li>
     </ul>
   </div>
 
@@ -264,11 +286,11 @@ a { color: var(--pine-2); text-underline-offset: 3px; }
       <g fill="#2F5643"><use href="#pine" x="820" y="290" width="36" height="72"/><use href="#pine" x="992" y="300" width="30" height="60"/></g>
       <path d="M0 470C240 430 460 452 720 430S1180 420 1440 448V520H0Z" fill="#1E3B2E"/>
     </svg>
-    <figcaption>Illustration</figcaption>
+    <figcaption>Illustration of the house</figcaption>
   </figure>
 </section>
 
-<!-- ================= ROOMS =================
+<!-- =================== ROOMS ===================
      Each room's facts live ONCE, on its card: data-name, data-capacity, data-rate.
      The script reads them for the room picker, the guest check and the bottom bar. -->
 <style>
@@ -313,47 +335,47 @@ a { color: var(--pine-2); text-underline-offset: 3px; }
 </style>
 <section class="rooms on-dark" id="rooms" aria-labelledby="rooms-title">
   <div class="section-head">
-    <h2 id="rooms-title">Choose a room for your group</h2>
-    <p>Every room has a private bathroom with a hot shower. Prices are starting rates per night. The owner confirms your total.</p>
+    <h2 id="rooms-title">Rooms and rates</h2>
+    <p>Rates are per room, per night, not per head. Every room has its own CR with a hot shower. The owner confirms your total for your dates.</p>
   </div>
 
-  <ul class="room-list" id="room-list" tabindex="0" aria-label="Rooms. Swipe or use the arrow keys to see more.">
+  <ul class="room-list" id="room-list" tabindex="0" aria-label="Rooms and rates. Swipe or use the arrow keys to see more.">
     <li class="room" data-room="couple" data-name="Couple Room" data-capacity="2" data-rate="1500">
-      <figure class="room-media"><svg class="room-art" viewBox="0 0 600 400" role="img" aria-labelledby="art-couple"><title id="art-couple">Illustration of a cosy room with one queen bed, a lamp and a window facing pine trees</title><defs><symbol id="pine-couple" viewBox="0 0 20 40"><path d="M10 0 18 20h-5l6 13H1l6-13H2Z"/><rect x="9" y="33" width="2" height="7"/></symbol></defs><rect width="600" height="400" fill="#EFE4D1"/><rect width="600" height="18" fill="#E6D8C0"/><rect y="320" width="600" height="80" fill="#B5845A"/><path d="M0 336H600M0 347H600M0 358H600M0 369H600M0 380H600M0 391H600M0 402H600" stroke="#A3744C" stroke-width="1.5"/><rect y="316" width="600" height="8" fill="#6E4527"/><rect x="72" y="62" width="126" height="136" rx="4" fill="#8A5A35"/><rect x="80" y="70" width="110" height="120" fill="#F4EFE2"/><path d="M80 144C113 124 140 140 190 120V190H80Z" fill="#AFC1B3"/><path d="M80 168C124 149 157 166 190 154V190H80Z" fill="#6F8F7B"/><use href="#pine-couple" x="89" y="156" width="18" height="36" fill="#1E3B2E"/><use href="#pine-couple" x="104" y="144" width="24" height="48" fill="#2F5643"/><use href="#pine-couple" x="135" y="160" width="16" height="32" fill="#1E3B2E"/><use href="#pine-couple" x="155" y="148" width="22" height="44" fill="#2F5643"/><use href="#pine-couple" x="172" y="158" width="17" height="34" fill="#1E3B2E"/><rect x="132" y="70" width="6" height="120" fill="#8A5A35"/><rect x="80" y="127" width="110" height="6" fill="#8A5A35"/><rect x="430" y="278" width="44" height="52" rx="4" fill="#8A5A35"/><rect x="449" y="244" width="6" height="34" fill="#6E4527"/><path d="M436 244L442 218H462L468 244Z" fill="#F2C46B"/><path d="M500 330L504 300H530L534 330Z" fill="#6E4527"/><path d="M517 300C494 270 502 244 517 234C532 244 540 270 517 300Z" fill="#2F5643"/><ellipse cx="300" cy="368" rx="170" ry="18" fill="#C9A27A" opacity=".55"/><rect x="205" y="190" width="190" height="110" rx="10" fill="#8A5A35"/><rect x="213" y="202" width="174" height="70" rx="6" fill="#6E4527" opacity=".35"/><rect x="199" y="260" width="202" height="46" rx="8" fill="#FBF7EE"/><rect x="215" y="246" width="77" height="26" rx="12" fill="#FBF7EE" stroke="#E9E1D0" stroke-width="2"/><rect x="308" y="246" width="77" height="26" rx="12" fill="#FBF7EE" stroke="#E9E1D0" stroke-width="2"/><path d="M199 280H401V312Q300 320 199 312Z" fill="#2F5643"/><path d="M199 280H401V288H199Z" fill="#1E3B2E"/><rect x="205" y="312" width="10" height="24" fill="#6E4527"/><rect x="385" y="312" width="10" height="24" fill="#6E4527"/></svg><figcaption>Illustration</figcaption></figure>
+      <figure class="room-media"><svg class="room-art" viewBox="0 0 600 400" role="img" aria-labelledby="art-couple"><title id="art-couple">Illustration of a cosy room with one queen bed, a lamp and a window facing pine trees</title><defs><symbol id="pine-couple" viewBox="0 0 20 40"><path d="M10 0 18 20h-5l6 13H1l6-13H2Z"/><rect x="9" y="33" width="2" height="7"/></symbol></defs><rect width="600" height="400" fill="#EFE4D1"/><rect width="600" height="18" fill="#E6D8C0"/><rect y="320" width="600" height="80" fill="#B5845A"/><path d="M0 336H600M0 347H600M0 358H600M0 369H600M0 380H600M0 391H600M0 402H600" stroke="#A3744C" stroke-width="1.5"/><rect y="316" width="600" height="8" fill="#6E4527"/><rect x="72" y="62" width="126" height="136" rx="4" fill="#8A5A35"/><rect x="80" y="70" width="110" height="120" fill="#F4EFE2"/><path d="M80 144C113 124 140 140 190 120V190H80Z" fill="#AFC1B3"/><path d="M80 168C124 149 157 166 190 154V190H80Z" fill="#6F8F7B"/><use href="#pine-couple" x="89" y="156" width="18" height="36" fill="#1E3B2E"/><use href="#pine-couple" x="104" y="144" width="24" height="48" fill="#2F5643"/><use href="#pine-couple" x="135" y="160" width="16" height="32" fill="#1E3B2E"/><use href="#pine-couple" x="155" y="148" width="22" height="44" fill="#2F5643"/><use href="#pine-couple" x="172" y="158" width="17" height="34" fill="#1E3B2E"/><rect x="132" y="70" width="6" height="120" fill="#8A5A35"/><rect x="80" y="127" width="110" height="6" fill="#8A5A35"/><rect x="430" y="278" width="44" height="52" rx="4" fill="#8A5A35"/><rect x="449" y="244" width="6" height="34" fill="#6E4527"/><path d="M436 244L442 218H462L468 244Z" fill="#F2C46B"/><path d="M500 330L504 300H530L534 330Z" fill="#6E4527"/><path d="M517 300C494 270 502 244 517 234C532 244 540 270 517 300Z" fill="#2F5643"/><ellipse cx="300" cy="368" rx="170" ry="18" fill="#C9A27A" opacity=".55"/><rect x="205" y="190" width="190" height="110" rx="10" fill="#8A5A35"/><rect x="213" y="202" width="174" height="70" rx="6" fill="#6E4527" opacity=".35"/><rect x="199" y="260" width="202" height="46" rx="8" fill="#FBF7EE"/><rect x="215" y="246" width="77" height="26" rx="12" fill="#FBF7EE" stroke="#E9E1D0" stroke-width="2"/><rect x="308" y="246" width="77" height="26" rx="12" fill="#FBF7EE" stroke="#E9E1D0" stroke-width="2"/><path d="M199 280H401V312Q300 320 199 312Z" fill="#2F5643"/><path d="M199 280H401V288H199Z" fill="#1E3B2E"/><rect x="205" y="312" width="10" height="24" fill="#6E4527"/><rect x="385" y="312" width="10" height="24" fill="#6E4527"/></svg><figcaption>Room illustration</figcaption></figure>
       <div class="room-body">
         <h3>Couple Room</h3>
         <ul class="facts">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M16 4.5a3.2 3.2 0 0 1 0 6.4M18 14a6 6 0 0 1 3 6"/></svg>Sleeps 2</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M16 4.5a3.2 3.2 0 0 1 0 6.4M18 14a6 6 0 0 1 3 6"/></svg>Good for 2 pax</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V8M21 18v-5H3M3 13h18M6 13V10h5v3"/></svg>1 queen bed</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9a5 5 0 0 1 5 5v1M14 10h8M15 14v2M18 14v3M21 14v2"/></svg>Private bath</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9a5 5 0 0 1 5 5v1M14 10h8M15 14v2M18 14v3M21 14v2"/></svg>Own CR, hot shower</li>
         </ul>
-        <p class="room-rate"><span class="rate-from">from</span> <span class="rate-amount">₱1,500</span> <span class="rate-unit">/ night</span> <span class="rate-note">Sample rate, not a quote</span></p>
+        <p class="room-rate"><span class="rate-from">from</span> <span class="rate-amount">₱1,500</span> <span class="rate-unit">/ night</span> <span class="rate-note">Whole room. Sample rate, not a quote.</span></p>
         <a class="btn btn-primary btn-block" href="#inquire" data-room-cta="couple">Ask about this room</a>
       </div>
     </li>
     <li class="room" data-room="family" data-name="Family Room" data-capacity="4" data-rate="2600">
-      <figure class="room-media"><svg class="room-art" viewBox="0 0 600 400" role="img" aria-labelledby="art-family"><title id="art-family">Illustration of a family room with two double beds, a window facing pine trees and a plant</title><defs><symbol id="pine-family" viewBox="0 0 20 40"><path d="M10 0 18 20h-5l6 13H1l6-13H2Z"/><rect x="9" y="33" width="2" height="7"/></symbol></defs><rect width="600" height="400" fill="#EFE4D1"/><rect width="600" height="18" fill="#E6D8C0"/><rect y="320" width="600" height="80" fill="#B5845A"/><path d="M0 336H600M0 347H600M0 358H600M0 369H600M0 380H600M0 391H600M0 402H600" stroke="#A3744C" stroke-width="1.5"/><rect y="316" width="600" height="8" fill="#6E4527"/><rect x="237" y="38" width="106" height="120" rx="4" fill="#8A5A35"/><rect x="245" y="46" width="90" height="104" fill="#F4EFE2"/><path d="M245 110C272 93 294 106 335 90V150H245Z" fill="#AFC1B3"/><path d="M245 131C281 115 308 129 335 119V150H245Z" fill="#6F8F7B"/><use href="#pine-family" x="252" y="116" width="18" height="36" fill="#1E3B2E"/><use href="#pine-family" x="265" y="104" width="24" height="48" fill="#2F5643"/><use href="#pine-family" x="290" y="120" width="16" height="32" fill="#1E3B2E"/><use href="#pine-family" x="306" y="108" width="22" height="44" fill="#2F5643"/><use href="#pine-family" x="321" y="118" width="17" height="34" fill="#1E3B2E"/><rect x="287" y="46" width="6" height="104" fill="#8A5A35"/><rect x="245" y="95" width="90" height="6" fill="#8A5A35"/><path d="M526 330L530 300H556L560 330Z" fill="#6E4527"/><path d="M543 300C520 270 528 244 543 234C558 244 566 270 543 300Z" fill="#2F5643"/><ellipse cx="300" cy="372" rx="230" ry="16" fill="#C9A27A" opacity=".55"/><rect x="60" y="190" width="165" height="110" rx="10" fill="#8A5A35"/><rect x="68" y="202" width="149" height="70" rx="6" fill="#6E4527" opacity=".35"/><rect x="54" y="260" width="177" height="46" rx="8" fill="#FBF7EE"/><rect x="70" y="246" width="64" height="26" rx="12" fill="#FBF7EE" stroke="#E9E1D0" stroke-width="2"/><rect x="150" y="246" width="64" height="26" rx="12" fill="#FBF7EE" stroke="#E9E1D0" stroke-width="2"/><path d="M54 280H231V312Q142 320 54 312Z" fill="#2F5643"/><path d="M54 280H231V288H54Z" fill="#1E3B2E"/><rect x="60" y="312" width="10" height="24" fill="#6E4527"/><rect x="215" y="312" width="10" height="24" fill="#6E4527"/><rect x="330" y="190" width="165" height="110" rx="10" fill="#8A5A35"/><rect x="338" y="202" width="149" height="70" rx="6" fill="#6E4527" opacity=".35"/><rect x="324" y="260" width="177" height="46" rx="8" fill="#FBF7EE"/><rect x="340" y="246" width="64" height="26" rx="12" fill="#FBF7EE" stroke="#E9E1D0" stroke-width="2"/><rect x="420" y="246" width="64" height="26" rx="12" fill="#FBF7EE" stroke="#E9E1D0" stroke-width="2"/><path d="M324 280H501V312Q412 320 324 312Z" fill="#2F5643"/><path d="M324 280H501V288H324Z" fill="#1E3B2E"/><rect x="330" y="312" width="10" height="24" fill="#6E4527"/><rect x="485" y="312" width="10" height="24" fill="#6E4527"/></svg><figcaption>Illustration</figcaption></figure>
+      <figure class="room-media"><svg class="room-art" viewBox="0 0 600 400" role="img" aria-labelledby="art-family"><title id="art-family">Illustration of a family room with two double beds, a window facing pine trees and a plant</title><defs><symbol id="pine-family" viewBox="0 0 20 40"><path d="M10 0 18 20h-5l6 13H1l6-13H2Z"/><rect x="9" y="33" width="2" height="7"/></symbol></defs><rect width="600" height="400" fill="#EFE4D1"/><rect width="600" height="18" fill="#E6D8C0"/><rect y="320" width="600" height="80" fill="#B5845A"/><path d="M0 336H600M0 347H600M0 358H600M0 369H600M0 380H600M0 391H600M0 402H600" stroke="#A3744C" stroke-width="1.5"/><rect y="316" width="600" height="8" fill="#6E4527"/><rect x="237" y="38" width="106" height="120" rx="4" fill="#8A5A35"/><rect x="245" y="46" width="90" height="104" fill="#F4EFE2"/><path d="M245 110C272 93 294 106 335 90V150H245Z" fill="#AFC1B3"/><path d="M245 131C281 115 308 129 335 119V150H245Z" fill="#6F8F7B"/><use href="#pine-family" x="252" y="116" width="18" height="36" fill="#1E3B2E"/><use href="#pine-family" x="265" y="104" width="24" height="48" fill="#2F5643"/><use href="#pine-family" x="290" y="120" width="16" height="32" fill="#1E3B2E"/><use href="#pine-family" x="306" y="108" width="22" height="44" fill="#2F5643"/><use href="#pine-family" x="321" y="118" width="17" height="34" fill="#1E3B2E"/><rect x="287" y="46" width="6" height="104" fill="#8A5A35"/><rect x="245" y="95" width="90" height="6" fill="#8A5A35"/><path d="M526 330L530 300H556L560 330Z" fill="#6E4527"/><path d="M543 300C520 270 528 244 543 234C558 244 566 270 543 300Z" fill="#2F5643"/><ellipse cx="300" cy="372" rx="230" ry="16" fill="#C9A27A" opacity=".55"/><rect x="60" y="190" width="165" height="110" rx="10" fill="#8A5A35"/><rect x="68" y="202" width="149" height="70" rx="6" fill="#6E4527" opacity=".35"/><rect x="54" y="260" width="177" height="46" rx="8" fill="#FBF7EE"/><rect x="70" y="246" width="64" height="26" rx="12" fill="#FBF7EE" stroke="#E9E1D0" stroke-width="2"/><rect x="150" y="246" width="64" height="26" rx="12" fill="#FBF7EE" stroke="#E9E1D0" stroke-width="2"/><path d="M54 280H231V312Q142 320 54 312Z" fill="#2F5643"/><path d="M54 280H231V288H54Z" fill="#1E3B2E"/><rect x="60" y="312" width="10" height="24" fill="#6E4527"/><rect x="215" y="312" width="10" height="24" fill="#6E4527"/><rect x="330" y="190" width="165" height="110" rx="10" fill="#8A5A35"/><rect x="338" y="202" width="149" height="70" rx="6" fill="#6E4527" opacity=".35"/><rect x="324" y="260" width="177" height="46" rx="8" fill="#FBF7EE"/><rect x="340" y="246" width="64" height="26" rx="12" fill="#FBF7EE" stroke="#E9E1D0" stroke-width="2"/><rect x="420" y="246" width="64" height="26" rx="12" fill="#FBF7EE" stroke="#E9E1D0" stroke-width="2"/><path d="M324 280H501V312Q412 320 324 312Z" fill="#2F5643"/><path d="M324 280H501V288H324Z" fill="#1E3B2E"/><rect x="330" y="312" width="10" height="24" fill="#6E4527"/><rect x="485" y="312" width="10" height="24" fill="#6E4527"/></svg><figcaption>Room illustration</figcaption></figure>
       <div class="room-body">
         <h3>Family Room</h3>
         <ul class="facts">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M16 4.5a3.2 3.2 0 0 1 0 6.4M18 14a6 6 0 0 1 3 6"/></svg>Sleeps 4</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M16 4.5a3.2 3.2 0 0 1 0 6.4M18 14a6 6 0 0 1 3 6"/></svg>Good for 4 pax</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V8M21 18v-5H3M3 13h18M6 13V10h5v3"/></svg>2 double beds</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9a5 5 0 0 1 5 5v1M14 10h8M15 14v2M18 14v3M21 14v2"/></svg>Private bath</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9a5 5 0 0 1 5 5v1M14 10h8M15 14v2M18 14v3M21 14v2"/></svg>Own CR, hot shower</li>
         </ul>
-        <p class="room-rate"><span class="rate-from">from</span> <span class="rate-amount">₱2,600</span> <span class="rate-unit">/ night</span> <span class="rate-note">Sample rate, not a quote</span></p>
+        <p class="room-rate"><span class="rate-from">from</span> <span class="rate-amount">₱2,600</span> <span class="rate-unit">/ night</span> <span class="rate-note">Whole room. Sample rate, not a quote.</span></p>
         <a class="btn btn-primary btn-block" href="#inquire" data-room-cta="family">Ask about this room</a>
       </div>
     </li>
     <li class="room" data-room="group" data-name="Group Suite" data-capacity="6" data-rate="3800">
-      <figure class="room-media"><svg class="room-art" viewBox="0 0 600 400" role="img" aria-labelledby="art-group"><title id="art-group">Illustration of a large suite with three double beds and two windows facing pine trees</title><defs><symbol id="pine-group" viewBox="0 0 20 40"><path d="M10 0 18 20h-5l6 13H1l6-13H2Z"/><rect x="9" y="33" width="2" height="7"/></symbol></defs><rect width="600" height="400" fill="#EFE4D1"/><rect width="600" height="18" fill="#E6D8C0"/><rect y="320" width="600" height="80" fill="#B5845A"/><path d="M0 336H600M0 347H600M0 358H600M0 369H600M0 380H600M0 391H600M0 402H600" stroke="#A3744C" stroke-width="1.5"/><rect y="316" width="600" height="8" fill="#6E4527"/><rect x="110" y="32" width="86" height="96" rx="4" fill="#8A5A35"/><rect x="118" y="40" width="70" height="80" fill="#F4EFE2"/><path d="M118 90C139 76 156 86 188 74V120H118Z" fill="#AFC1B3"/><path d="M118 106C146 93 167 104 188 96V120H118Z" fill="#6F8F7B"/><use href="#pine-group" x="124" y="86" width="18" height="36" fill="#1E3B2E"/><use href="#pine-group" x="133" y="74" width="24" height="48" fill="#2F5643"/><use href="#pine-group" x="153" y="90" width="16" height="32" fill="#1E3B2E"/><use href="#pine-group" x="166" y="78" width="22" height="44" fill="#2F5643"/><use href="#pine-group" x="177" y="88" width="17" height="34" fill="#1E3B2E"/><rect x="150" y="40" width="6" height="80" fill="#8A5A35"/><rect x="118" y="77" width="70" height="6" fill="#8A5A35"/><rect x="404" y="32" width="86" height="96" rx="4" fill="#8A5A35"/><rect x="412" y="40" width="70" height="80" fill="#F4EFE2"/><path d="M412 90C433 76 450 86 482 74V120H412Z" fill="#AFC1B3"/><path d="M412 106C440 93 461 104 482 96V120H412Z" fill="#6F8F7B"/><use href="#pine-group" x="418" y="86" width="18" height="36" fill="#1E3B2E"/><use href="#pine-group" x="427" y="74" width="24" height="48" fill="#2F5643"/><use href="#pine-group" x="447" y="90" width="16" height="32" fill="#1E3B2E"/><use href="#pine-group" x="460" y="78" width="22" height="44" fill="#2F5643"/><use href="#pine-group" x="471" y="88" width="17" height="34" fill="#1E3B2E"/><rect x="444" y="40" width="6" height="80" fill="#8A5A35"/><rect x="412" y="77" width="70" height="6" fill="#8A5A35"/><rect x="28" y="190" width="150" height="110" rx="10" fill="#8A5A35"/><rect x="36" y="202" width="134" height="70" rx="6" fill="#6E4527" opacity=".35"/><rect x="22" y="260" width="162" height="46" rx="8" fill="#FBF7EE"/><rect x="38" y="246" width="57" height="26" rx="12" fill="#FBF7EE" stroke="#E9E1D0" stroke-width="2"/><rect x="111" y="246" width="57" height="26" rx="12" fill="#FBF7EE" stroke="#E9E1D0" stroke-width="2"/><path d="M22 280H184V312Q103 320 22 312Z" fill="#2F5643"/><path d="M22 280H184V288H22Z" fill="#1E3B2E"/><rect x="28" y="312" width="10" height="24" fill="#6E4527"/><rect x="168" y="312" width="10" height="24" fill="#6E4527"/><rect x="225" y="190" width="150" height="110" rx="10" fill="#8A5A35"/><rect x="233" y="202" width="134" height="70" rx="6" fill="#6E4527" opacity=".35"/><rect x="219" y="260" width="162" height="46" rx="8" fill="#FBF7EE"/><rect x="235" y="246" width="57" height="26" rx="12" fill="#FBF7EE" stroke="#E9E1D0" stroke-width="2"/><rect x="308" y="246" width="57" height="26" rx="12" fill="#FBF7EE" stroke="#E9E1D0" stroke-width="2"/><path d="M219 280H381V312Q300 320 219 312Z" fill="#2F5643"/><path d="M219 280H381V288H219Z" fill="#1E3B2E"/><rect x="225" y="312" width="10" height="24" fill="#6E4527"/><rect x="365" y="312" width="10" height="24" fill="#6E4527"/><rect x="422" y="190" width="150" height="110" rx="10" fill="#8A5A35"/><rect x="430" y="202" width="134" height="70" rx="6" fill="#6E4527" opacity=".35"/><rect x="416" y="260" width="162" height="46" rx="8" fill="#FBF7EE"/><rect x="432" y="246" width="57" height="26" rx="12" fill="#FBF7EE" stroke="#E9E1D0" stroke-width="2"/><rect x="505" y="246" width="57" height="26" rx="12" fill="#FBF7EE" stroke="#E9E1D0" stroke-width="2"/><path d="M416 280H578V312Q497 320 416 312Z" fill="#2F5643"/><path d="M416 280H578V288H416Z" fill="#1E3B2E"/><rect x="422" y="312" width="10" height="24" fill="#6E4527"/><rect x="562" y="312" width="10" height="24" fill="#6E4527"/></svg><figcaption>Illustration</figcaption></figure>
+      <figure class="room-media"><svg class="room-art" viewBox="0 0 600 400" role="img" aria-labelledby="art-group"><title id="art-group">Illustration of a large suite with three double beds and two windows facing pine trees</title><defs><symbol id="pine-group" viewBox="0 0 20 40"><path d="M10 0 18 20h-5l6 13H1l6-13H2Z"/><rect x="9" y="33" width="2" height="7"/></symbol></defs><rect width="600" height="400" fill="#EFE4D1"/><rect width="600" height="18" fill="#E6D8C0"/><rect y="320" width="600" height="80" fill="#B5845A"/><path d="M0 336H600M0 347H600M0 358H600M0 369H600M0 380H600M0 391H600M0 402H600" stroke="#A3744C" stroke-width="1.5"/><rect y="316" width="600" height="8" fill="#6E4527"/><rect x="110" y="32" width="86" height="96" rx="4" fill="#8A5A35"/><rect x="118" y="40" width="70" height="80" fill="#F4EFE2"/><path d="M118 90C139 76 156 86 188 74V120H118Z" fill="#AFC1B3"/><path d="M118 106C146 93 167 104 188 96V120H118Z" fill="#6F8F7B"/><use href="#pine-group" x="124" y="86" width="18" height="36" fill="#1E3B2E"/><use href="#pine-group" x="133" y="74" width="24" height="48" fill="#2F5643"/><use href="#pine-group" x="153" y="90" width="16" height="32" fill="#1E3B2E"/><use href="#pine-group" x="166" y="78" width="22" height="44" fill="#2F5643"/><use href="#pine-group" x="177" y="88" width="17" height="34" fill="#1E3B2E"/><rect x="150" y="40" width="6" height="80" fill="#8A5A35"/><rect x="118" y="77" width="70" height="6" fill="#8A5A35"/><rect x="404" y="32" width="86" height="96" rx="4" fill="#8A5A35"/><rect x="412" y="40" width="70" height="80" fill="#F4EFE2"/><path d="M412 90C433 76 450 86 482 74V120H412Z" fill="#AFC1B3"/><path d="M412 106C440 93 461 104 482 96V120H412Z" fill="#6F8F7B"/><use href="#pine-group" x="418" y="86" width="18" height="36" fill="#1E3B2E"/><use href="#pine-group" x="427" y="74" width="24" height="48" fill="#2F5643"/><use href="#pine-group" x="447" y="90" width="16" height="32" fill="#1E3B2E"/><use href="#pine-group" x="460" y="78" width="22" height="44" fill="#2F5643"/><use href="#pine-group" x="471" y="88" width="17" height="34" fill="#1E3B2E"/><rect x="444" y="40" width="6" height="80" fill="#8A5A35"/><rect x="412" y="77" width="70" height="6" fill="#8A5A35"/><rect x="28" y="190" width="150" height="110" rx="10" fill="#8A5A35"/><rect x="36" y="202" width="134" height="70" rx="6" fill="#6E4527" opacity=".35"/><rect x="22" y="260" width="162" height="46" rx="8" fill="#FBF7EE"/><rect x="38" y="246" width="57" height="26" rx="12" fill="#FBF7EE" stroke="#E9E1D0" stroke-width="2"/><rect x="111" y="246" width="57" height="26" rx="12" fill="#FBF7EE" stroke="#E9E1D0" stroke-width="2"/><path d="M22 280H184V312Q103 320 22 312Z" fill="#2F5643"/><path d="M22 280H184V288H22Z" fill="#1E3B2E"/><rect x="28" y="312" width="10" height="24" fill="#6E4527"/><rect x="168" y="312" width="10" height="24" fill="#6E4527"/><rect x="225" y="190" width="150" height="110" rx="10" fill="#8A5A35"/><rect x="233" y="202" width="134" height="70" rx="6" fill="#6E4527" opacity=".35"/><rect x="219" y="260" width="162" height="46" rx="8" fill="#FBF7EE"/><rect x="235" y="246" width="57" height="26" rx="12" fill="#FBF7EE" stroke="#E9E1D0" stroke-width="2"/><rect x="308" y="246" width="57" height="26" rx="12" fill="#FBF7EE" stroke="#E9E1D0" stroke-width="2"/><path d="M219 280H381V312Q300 320 219 312Z" fill="#2F5643"/><path d="M219 280H381V288H219Z" fill="#1E3B2E"/><rect x="225" y="312" width="10" height="24" fill="#6E4527"/><rect x="365" y="312" width="10" height="24" fill="#6E4527"/><rect x="422" y="190" width="150" height="110" rx="10" fill="#8A5A35"/><rect x="430" y="202" width="134" height="70" rx="6" fill="#6E4527" opacity=".35"/><rect x="416" y="260" width="162" height="46" rx="8" fill="#FBF7EE"/><rect x="432" y="246" width="57" height="26" rx="12" fill="#FBF7EE" stroke="#E9E1D0" stroke-width="2"/><rect x="505" y="246" width="57" height="26" rx="12" fill="#FBF7EE" stroke="#E9E1D0" stroke-width="2"/><path d="M416 280H578V312Q497 320 416 312Z" fill="#2F5643"/><path d="M416 280H578V288H416Z" fill="#1E3B2E"/><rect x="422" y="312" width="10" height="24" fill="#6E4527"/><rect x="562" y="312" width="10" height="24" fill="#6E4527"/></svg><figcaption>Room illustration</figcaption></figure>
       <div class="room-body">
         <h3>Group Suite</h3>
         <ul class="facts">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M16 4.5a3.2 3.2 0 0 1 0 6.4M18 14a6 6 0 0 1 3 6"/></svg>Sleeps 6</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0M16 4.5a3.2 3.2 0 0 1 0 6.4M18 14a6 6 0 0 1 3 6"/></svg>Good for 6 pax</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V8M21 18v-5H3M3 13h18M6 13V10h5v3"/></svg>3 double beds</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9a5 5 0 0 1 5 5v1M14 10h8M15 14v2M18 14v3M21 14v2"/></svg>Private bath</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9a5 5 0 0 1 5 5v1M14 10h8M15 14v2M18 14v3M21 14v2"/></svg>Own CR, hot shower</li>
         </ul>
-        <p class="room-rate"><span class="rate-from">from</span> <span class="rate-amount">₱3,800</span> <span class="rate-unit">/ night</span> <span class="rate-note">Sample rate, not a quote</span></p>
+        <p class="room-rate"><span class="rate-from">from</span> <span class="rate-amount">₱3,800</span> <span class="rate-unit">/ night</span> <span class="rate-note">Whole room. Sample rate, not a quote.</span></p>
         <a class="btn btn-primary btn-block" href="#inquire" data-room-cta="group">Ask about this room</a>
       </div>
     </li>
@@ -368,7 +390,7 @@ a { color: var(--pine-2); text-underline-offset: 3px; }
   </div>
 </section>
 
-<!-- ================= WHAT'S INCLUDED ================= -->
+<!-- =================== INCLUSIONS AND HOUSE RULES =================== -->
 <style>
 .stay { padding: var(--pad-y) 0; }
 .stay-grid { display: grid; gap: 28px; max-width: calc(var(--max) + 2 * var(--pad-x)); margin: 0 auto; padding: 0 var(--pad-x); }
@@ -391,11 +413,12 @@ a { color: var(--pine-2); text-underline-offset: 3px; }
 </style>
 <section class="stay" id="stay" aria-labelledby="stay-title">
   <div class="section-head">
-    <h2 id="stay-title">What’s included</h2>
+    <h2 id="stay-title">Inclusions and house rules</h2>
+    <p>What comes with every room, and what the owner asks of guests.</p>
   </div>
   <div class="stay-grid">
     <div>
-      <h3>Arrival and departure</h3>
+      <h3>Check-in and check-out</h3>
       <div class="times">
         <div class="time"><span class="time-label">Check-in</span><span class="time-value">2:00 PM</span></div>
         <div class="time"><span class="time-label">Check-out</span><span class="time-value">11:00 AM</span></div>
@@ -403,11 +426,13 @@ a { color: var(--pine-2); text-underline-offset: 3px; }
       </div>
     </div>
     <div>
-      <h3>In every room</h3>
+      <h3>Included in every room</h3>
       <ul class="amenities">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg><span><strong>Wi-Fi</strong>All rooms</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9a5 5 0 0 1 5 5v1M14 10h8M15 14v2M18 14v3M21 14v2M16.5 19v2M19.5 19v2"/></svg><span><strong>Hot shower</strong>Private bathroom</span></li>
-        <li class="wide"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 17V7h3.5a3 3 0 0 1 0 6H10"/></svg><span><strong>Parking is limited</strong>Ask the owner before you arrive.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg><span><strong>Free Wi-Fi</strong>Whole house</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9a5 5 0 0 1 5 5v1M14 10h8M15 14v2M18 14v3M21 14v2M16.5 19v2M19.5 19v2"/></svg><span><strong>Own CR</strong>Hot and cold shower</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V9a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v9M4 13h16M7 18v2M17 18v2"/></svg><span><strong>Linens and towels</strong>Fresh for every stay</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v3a7 7 0 0 1-14 0zM9 4c0 2 1 2 1 4M14 4c0 2 1 2 1 4"/></svg><span><strong>Shared kitchen</strong>Stove and basic utensils</span></li>
+        <li class="wide"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 17V7h3.5a3 3 0 0 1 0 6H10"/></svg><span><strong>Limited parking</strong>Few slots. Ask the owner before you arrive.</span></li>
       </ul>
     </div>
     <div>
@@ -415,14 +440,17 @@ a { color: var(--pine-2); text-underline-offset: 3px; }
       <ul class="rules">
         <li>Quiet hours from 10:00 PM to 7:00 AM.</li>
         <li>No smoking inside the house.</li>
+        <li>Tell the owner first if you're bringing extra guests.</li>
+        <li>Clean up the kitchen after cooking.</li>
+        <li>No pets.</li>
         <li>The owner agrees the deposit and cancellation terms with you before you pay anything.</li>
       </ul>
     </div>
   </div>
-  <p class="stay-note">Rates, times and rules on this page are sample details.</p>
+  <p class="stay-note">Sample inclusions and house rules for this concept.</p>
 </section>
 
-<!-- ================= LOCATION ================= -->
+<!-- =================== LOCATION =================== -->
 <style>
 .location { background: var(--mist); padding: var(--pad-y) 0; }
 .location-grid { display: grid; gap: 24px; align-items: start; max-width: calc(var(--max) + 2 * var(--pad-x)); margin: 0 auto; padding: 0 var(--pad-x); }
@@ -440,7 +468,7 @@ a { color: var(--pine-2); text-underline-offset: 3px; }
 </style>
 <section class="location" id="location" aria-labelledby="location-title">
   <div class="section-head">
-    <h2 id="location-title">Where you’ll stay</h2>
+    <h2 id="location-title">Location and getting around</h2>
     <p>A residential street on a pine-covered slope, a short taxi ride from the city centre.</p>
   </div>
   <div class="location-grid">
@@ -458,10 +486,10 @@ a { color: var(--pine-2); text-underline-offset: 3px; }
         <text x="60" y="296" font-size="19" fill="#1F2A24" font-family="Figtree, system-ui, sans-serif">City centre</text>
         <text x="212" y="38" font-size="19" fill="#1F2A24" font-family="Figtree, system-ui, sans-serif">Quiet residential street</text>
       </svg>
-      <figcaption>Area sketch, not a map.</figcaption>
+      <figcaption>Area sketch, not a map</figcaption>
     </figure>
     <div>
-      <h3>Getting around</h3>
+      <h3>Travel times from the house</h3>
       <ul class="nearby" aria-label="Example travel times">
         <li><span>Burnham Park</span><span>about 10 min by taxi</span></li>
         <li><span>Session Road</span><span>about 10 min by taxi</span></li>
@@ -478,7 +506,7 @@ a { color: var(--pine-2); text-underline-offset: 3px; }
   </div>
 </section>
 
-<!-- ================= INQUIRY HELPER ================= -->
+<!-- =================== ASK ABOUT YOUR DATES (inquiry helper) =================== -->
 <style>
 .inquire { padding: var(--pad-y) 0; }
 .inquire-grid { display: grid; gap: 24px; align-items: start; max-width: calc(var(--max) + 2 * var(--pad-x)); margin: 0 auto; padding: 0 var(--pad-x); }
@@ -537,12 +565,12 @@ input:focus, input:focus-within, textarea:focus { outline: 3px solid rgba(138, 9
 </style>
 <section class="inquire" id="inquire" aria-labelledby="inquire-title">
   <div class="section-head">
-    <h2 id="inquire-title">Ask the owner about your dates</h2>
-    <p>Pick a room and, if you know them, your dates and group size. We’ll write a message for you to copy and send. Nothing is booked or sent from this page.</p>
+    <h2 id="inquire-title">Ask if your dates are open</h2>
+    <p>Pick a room and, if you know them, your dates and number of pax. We’ll write the message for you to copy and send to the owner. Nothing is booked or sent from this page.</p>
   </div>
 
   <div class="inquire-fallback no-js-only">
-    <p>To ask about a room, message the owner with the room name, your check-in and check-out dates, and how many guests are coming. You’ll find the contact options below.</p>
+    <p>To ask about a room, message the owner with the room name, your check-in and check-out dates, and how many pax are coming. You’ll find the contact options below.</p>
   </div>
 
   <div class="inquire-grid js-only">
@@ -566,11 +594,11 @@ input:focus, input:focus-within, textarea:focus { outline: 3px solid rgba(138, 9
       </fieldset>
 
       <div class="field">
-        <label for="guests">Guests <span class="optional">(optional)</span></label>
+        <label for="guests">Number of pax <span class="optional">(optional)</span></label>
         <div class="stepper">
-          <button type="button" class="btn btn-glass icon-btn" id="guests-minus" aria-label="One fewer guest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+          <button type="button" class="btn btn-glass icon-btn" id="guests-minus" aria-label="One fewer pax"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
           <input type="number" id="guests" name="guests" min="1" max="30" step="1" inputmode="numeric" placeholder="–" aria-describedby="guests-error">
-          <button type="button" class="btn btn-glass icon-btn" id="guests-plus" aria-label="One more guest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
+          <button type="button" class="btn btn-glass icon-btn" id="guests-plus" aria-label="One more pax"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
         </div>
         <div class="error" id="guests-error" role="alert" hidden></div>
       </div>
@@ -604,40 +632,297 @@ input:focus, input:focus-within, textarea:focus { outline: 3px solid rgba(138, 9
   </div>
 </section>
 
-<!-- ================= CONTACT ================= -->
+<!-- =================== FAQ =================== -->
 <style>
-.contact { background: var(--pine); color: var(--on-pine); padding: var(--pad-y) 0; }
-.contact > * { max-width: calc(var(--max) + 2 * var(--pad-x)); margin-inline: auto; padding-inline: var(--pad-x); }
+.faq { background: var(--mist); padding: var(--pad-y) 0; }
+.faq-list { display: grid; gap: 10px; max-width: calc(var(--max) + 2 * var(--pad-x)); margin: 0 auto; padding: 0 var(--pad-x); }
+.faq-item { width: 100%; max-width: 56rem; }
+.faq-item { background: var(--paper); border-radius: 18px; box-shadow: inset 0 0 0 1px var(--line); }
+.faq-item summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 60px; padding: 16px 18px; border-radius: 18px;
+  font-weight: 600; font-size: 17px; line-height: 1.35; cursor: pointer; list-style: none;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:active { background: rgba(30, 59, 46, .04); }
+.faq-icon { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--mist); color: var(--pine); transition: transform .45s var(--spring); }
+.faq-icon svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.faq-item[open] .faq-icon { transform: rotate(45deg); }
+.faq-answer { padding: 0 18px 18px; color: var(--muted); }
+.faq-answer p { margin: 0; max-width: 46rem; }
+/* Smooth open/close in browsers that support animating to "auto" height. */
+@supports (interpolate-size: allow-keywords) {
+  .faq-item { interpolate-size: allow-keywords; }
+  .faq-item::details-content { block-size: 0; overflow: hidden; transition: block-size .4s var(--ease), content-visibility .4s allow-discrete; }
+  .faq-item[open]::details-content { block-size: auto; }
+}
+.faq-note { max-width: calc(var(--max) + 2 * var(--pad-x)); margin: 16px auto 0; padding: 0 var(--pad-x); font-size: 14px; color: var(--muted); }
+</style>
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="section-head">
+    <h2 id="faq-title">Questions guests usually ask</h2>
+    <p>Quick answers before you message the owner.</p>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>Is the rate per room or per person?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+      <div class="faq-answer"><p>Per room, per night. The rate covers everyone up to the room’s pax limit, so a Family Room for 4 costs the same whether 3 or 4 of you stay.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary>We’re one more than the room allows. Can we still stay?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+      <div class="faq-answer"><p>Ask the owner first. Pax limits keep rooms comfortable and safe. For bigger groups, the owner can suggest the next room size or two rooms.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary>Can we cook?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+      <div class="faq-answer"><p>Yes. There’s a shared kitchen with a stove, a rice cooker and basic utensils. Please clean up after cooking.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary>Is there parking?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+      <div class="faq-answer"><p>There are only a few slots. Say you’re bringing a car in your message so the owner can tell you if a slot is free for your dates.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary>Can we check in early or leave our bags?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+      <div class="faq-answer"><p>Early check-in depends on whether the room is ready. You can usually leave bags before check-in. Mention your arrival time in your message.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary>How do we book and pay?<span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+      <div class="faq-answer"><p>Send your inquiry. The owner replies on Messenger with availability, your total and how the deposit works. Nothing is paid on this website.</p></div>
+    </details>
+  </div>
+  <p class="faq-note">Sample answers for this concept. A real owner would confirm each one.</p>
+</section>
+
+<!-- =================== CONTACT =================== -->
+<style>
+.contact { background: var(--pine); color: var(--on-pine); padding: var(--pad-y) 0 calc(var(--pad-y) + 40px); }
 .contact h2 { color: var(--on-pine); }
-.contact p { color: var(--on-pine-muted); max-width: calc(40rem + 2 * var(--pad-x)); margin-inline: 0; }
-.contact-list { display: grid; gap: 10px; margin-top: 0; margin-bottom: 0; list-style: none; }
-.contact-list li { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
-.contact-list a { color: var(--on-pine); }
-.contact-label { min-width: 7rem; font-weight: 600; color: var(--on-pine); }
+.contact .section-head p { color: var(--on-pine-muted); }
+.contact-cards { display: grid; gap: 12px; max-width: calc(var(--max) + 2 * var(--pad-x)); margin: 0 auto; padding: 0 var(--pad-x); list-style: none; }
+.contact-card {
+  display: grid; align-content: start; gap: 6px; padding: 20px;
+  border-radius: var(--radius); background: rgba(255, 255, 255, .07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 0 0 1px rgba(255, 255, 255, .1);
+}
+.contact-card h3 { margin: 6px 0 0; font-size: 1.25rem; color: var(--on-pine); }
+.contact-card p { margin: 0; color: var(--on-pine-muted); font-size: 16px; }
+.contact-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: rgba(255,255,255,.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
+.contact-icon svg { width: 22px; height: 22px; fill: none; stroke: var(--lamp); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pending { justify-self: start; margin-top: 8px; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--on-pine); background: rgba(242, 196, 107, .16); box-shadow: inset 0 0 0 1px rgba(242, 196, 107, .4); }
+.contact-card .btn { justify-self: start; margin-top: 10px; }
+.contact-card a:not(.btn) { color: var(--on-pine); font-weight: 600; font-size: 18px; }
+@media (min-width: 760px) { .contact-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
 </style>
 <section class="contact on-dark" id="contact" aria-labelledby="contact-title">
-  <h2 id="contact-title">Prefer to talk first?</h2>
-  <div id="contact-demo">
-    <p>The owner’s Messenger and phone number go here once they’re approved and tested. This concept has no real contact details.</p>
+  <div class="section-head">
+    <h2 id="contact-title">Talk to the owner</h2>
+    <p>Most guests ask on Messenger. Send your inquiry first, so you only need one message.</p>
   </div>
-  <ul class="contact-list" id="contact-live" hidden></ul>
-  <noscript><p>Live sites: copy the owner’s approved contact details into this block so they show without JavaScript.</p></noscript>
+  <ul class="contact-cards">
+    <li class="contact-card contact-demo-only" id="contact-demo">
+      <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3C7 3 3 6.7 3 11.2c0 2.6 1.3 4.9 3.4 6.4V21l3.1-1.7c.8.2 1.6.3 2.5.3 5 0 9-3.7 9-8.2S17 3 12 3z"/><path d="M7.5 13l3-3 2.5 2.5 3.5-3.5"/></svg></span>
+      <h3>Messenger</h3>
+      <p>The fastest way to reach the owner and get a reply about your dates.</p>
+      <span class="pending">Link added after owner approval</span>
+    </li>
+    <li class="contact-card contact-demo-only">
+      <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+      <h3>Call or text</h3>
+      <p>For same-day questions, like directions when you’re already in Baguio.</p>
+      <span class="pending">Number added after owner approval</span>
+    </li>
+    <li class="contact-card">
+      <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+      <h3>Write your inquiry</h3>
+      <p>Room, dates and pax in one message, ready to paste.</p>
+      <a class="btn btn-glass btn-small" href="#inquire">Ask about your dates</a>
+    </li>
+  </ul>
+  <ul class="contact-cards" id="contact-live" hidden></ul>
+  <noscript><p class="section-head">Live sites: copy the owner’s approved contact details into this block so they show without JavaScript.</p></noscript>
+</section>
+
+<!-- =================== FOR OWNERS: who this website is made for ===================
+     The guest-facing page ends above. This band tells owners what the design is for. -->
+<style>
+.owners { padding: var(--pad-y) 0; background: var(--paper); }
+.owners-inner { max-width: calc(var(--max) + 2 * var(--pad-x)); margin: 0 auto; padding: 0 var(--pad-x); }
+.owners-tag { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--wood-dark); background: #F1E4D1; }
+.owners h2 { max-width: 18ch; color: var(--pine); }
+.owners-lede { max-width: 40rem; font-size: 1.05rem; color: var(--muted); }
+.made-for { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin: 28px 0 0; padding: 0; list-style: none; }
+.made-for li { display: grid; align-content: start; gap: 8px; padding: 18px 16px; border-radius: var(--radius-sm); background: var(--cream); box-shadow: inset 0 0 0 1px var(--line); }
+.made-for svg { width: 30px; height: 30px; fill: none; stroke: var(--pine-2); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.made-for h3 { margin: 0; font-size: 1.15rem; color: var(--pine); }
+.made-for p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.owners-split { display: grid; gap: 28px; margin-top: 36px; }
+.owners-split h3 { color: var(--pine); font-size: 1.25rem; }
+.checks { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.checks li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; }
+.checks svg { width: 22px; height: 22px; margin-top: 2px; fill: none; stroke: var(--pine-2); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.owners-cta { display: grid; gap: 14px; align-content: start; padding: 22px; border-radius: var(--radius); background: var(--pine); color: var(--on-pine); box-shadow: 0 24px 50px -30px rgba(18, 38, 28, .7); }
+.owners-cta h3 { margin: 0; color: var(--on-pine); font-size: 1.5rem; }
+.owners-cta p { margin: 0; color: var(--on-pine-muted); }
+.owners-cta .cta-row { display: grid; gap: 10px; }
+.owners-cta .email { font-size: 15px; color: var(--on-pine-muted); overflow-wrap: anywhere; }
+.owners-cta .email a { color: var(--on-pine); }
+@media (min-width: 560px) { .owners-cta .cta-row { display: flex; flex-wrap: wrap; } }
+@media (min-width: 900px) {
+  .made-for { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .owners-split { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+}
+</style>
+<section class="owners" id="for-owners" aria-labelledby="owners-title">
+  <div class="owners-inner">
+    <p class="owners-tag">For owners</p>
+    <h2 id="owners-title">A website made for places to stay</h2>
+    <p class="owners-lede">Pine Haven is a sample. The same mobile-first, one-page design works for any small stay that answers guests on Messenger.</p>
+
+    <ul class="made-for">
+      <li>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10M7 13v14h18V13M13 27v-7h6v7"/></svg>
+        <h3>Transient houses</h3>
+        <p>Rooms by pax, whole-room rates, own CR and house rules, for families and barkadas.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="4" width="18" height="24" rx="2"/><path d="M11 9h3M18 9h3M11 14h3M18 14h3M11 19h3M18 19h3M14 28v-4h4v4"/></svg>
+        <h3>Small hotels</h3>
+        <p>Room types, inclusions and check-in times, with guests messaging your front desk directly.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 14 16 6l11 8v13H5z"/><path d="M12 27v-6a4 4 0 0 1 8 0v6"/><circle cx="16" cy="14.5" r="2"/></svg>
+        <h3>Airbnb hosts</h3>
+        <p>A page of your own for your space, house rules and nearby spots, easy to share anywhere.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15 16 6l11 9v12H5z"/><path d="M16 24s-5-3-5-6.5a2.6 2.6 0 0 1 5-1 2.6 2.6 0 0 1 5 1C21 21 16 24 16 24z"/></svg>
+        <h3>Homestays</h3>
+        <p>Family-run stays: show your rooms, meals on request and the warm welcome guests can expect.</p>
+      </li>
+    </ul>
+
+    <div class="owners-split">
+      <div>
+        <h3>What your website includes</h3>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Designed for phones first, with big buttons and swipeable rooms.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Every room with its pax, beds and starting rate, so guests can compare before asking.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>An inquiry helper that writes the guest’s message with room, dates and pax, so you get fewer back-and-forth questions.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Guests message you directly. There’s no booking engine taking a commission.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Inclusions, house rules, FAQ and travel times, so the usual questions are answered up front.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>One small file that’s cheap and easy to host and update.</span></li>
+        </ul>
+      </div>
+      <div class="owners-cta on-dark">
+        <h3>Want one for your place?</h3>
+        <p>Send me your rooms, rates and photos, and I’ll design a site like this around them.</p>
+        <div class="cta-row">
+          <a class="btn btn-glass" href="https://zenops.dpdns.org" target="_blank" rel="noopener">See my work</a>
+          <a class="btn btn-glass" href="mailto:ianmendoza590@gmail.com?subject=Website%20for%20my%20place%20to%20stay">Email me</a>
+        </div>
+        <p class="email">ianmendoza590@gmail.com</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 </main>
 
-<!-- ================= FOOTER ================= -->
+<!-- =================== FOOTER =================== -->
 <style>
-.site-footer { padding: 28px var(--pad-x) calc(36px + env(safe-area-inset-bottom)); background: var(--pine-deep); color: var(--on-pine-muted); font-size: 14px; }
-.site-footer p { max-width: var(--max); margin: 0 auto 6px; }
+.site-footer { position: relative; background: var(--pine-deep); color: var(--on-pine-muted); font-size: 15px; padding: 8px 0 calc(32px + env(safe-area-inset-bottom)); }
+.treeline { display: block; width: 100%; height: 56px; margin-top: -56px; fill: var(--pine-deep); }
+.footer-inner { max-width: calc(var(--max) + 2 * var(--pad-x)); margin: 0 auto; padding: 24px var(--pad-x) 0; }
+.footer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 20px; }
+.footer-brand { grid-column: 1 / -1; display: grid; gap: 12px; justify-items: start; }
+.footer-brand .brand { color: var(--on-pine); font-size: 1.5rem; }
+.footer-brand .brand svg { fill: var(--lamp); }
+.footer-brand p { margin: 0; max-width: 26rem; }
+.footer-col h2 { margin: 0 0 12px; font: 600 15px/1.3 var(--sans); letter-spacing: 0; color: var(--on-pine); }
+.footer-col ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.footer-col a { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-pine-muted); text-decoration: none; }
+@media (hover: hover) { .footer-col a:hover { color: var(--on-pine); text-decoration: underline; } }
+.footer-facts li { display: grid; padding: 6px 0; line-height: 1.35; }
+.footer-facts span { font-size: 13px; color: #9DB0A2; }
+.footer-facts strong { color: var(--on-pine); font-weight: 600; }
+.footer-contact { grid-column: 1 / -1; }
+.footer-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .1); font-size: 14px; }
+.footer-bottom p { margin: 0; max-width: 46rem; }
 .js .site-footer { padding-bottom: calc(110px + env(safe-area-inset-bottom)); } /* room for the bottom bar on phones */
-@media (min-width: 760px) { .js .site-footer { padding-bottom: 36px; } }
+@media (min-width: 760px) {
+  .js .site-footer { padding-bottom: 36px; }
+  .footer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px; }
+  .footer-contact { grid-column: auto; }
+}
+@media (min-width: 1100px) {
+  .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; }
+  .footer-brand { grid-column: auto; }
+}
 </style>
-<footer class="site-footer">
-  <p>Pine Haven is a web design portfolio concept, not a real property. Rooms, rates and policies are examples, and the illustrations are original artwork.</p>
+<footer class="site-footer on-dark">
+  <svg class="treeline" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 56V42L13 26L26 38L35 30L44 34L53 22L62 34L71 12L80 42L89 30L98 38L113 30L128 42L137 12L146 38L155 12L164 42L175 6L186 34L203 30L220 34L237 18L254 42L265 30L276 34L287 22L298 38L309 12L320 42L337 22L354 34L365 30L376 34L393 6L410 42L423 30L436 34L445 12L454 42L471 26L488 38L505 18L522 38L537 12L552 38L565 22L578 42L589 6L600 42L609 12L618 38L635 18L652 38L667 22L682 34L691 30L700 34L715 26L730 38L741 18L752 38L761 6L770 42L787 12L804 38L817 6L830 38L847 18L864 34L879 30L894 42L907 18L920 34L929 30L938 34L951 6L964 34L979 22L994 34L1009 6L1024 38L1033 18L1042 38L1053 12L1064 42L1079 30L1094 42L1107 26L1120 34L1131 18L1142 38L1157 30L1172 42L1187 18L1202 34L1215 26L1228 38L1245 22L1262 34L1277 22L1292 34L1307 26L1322 42L1331 26L1340 42L1351 6L1362 42L1371 18L1380 34L1391 22L1402 38L1411 26L1420 38L1430 22L1440 34V56Z"/>
+  </svg>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Pine Haven, back to top">
+          <svg viewBox="0 0 20 40" aria-hidden="true"><path d="M10 0 18 20h-5l6 13H1l6-13H2Z"/><rect x="9" y="33" width="2" height="7"/></svg>
+          Pine Haven
+        </a>
+        <p>A transient house in Baguio City with three private rooms for couples, families and barkadas.</p>
+        <a class="btn btn-glass btn-small" href="#inquire">Ask about your dates</a>
+      </div>
+
+      <nav class="footer-col" aria-labelledby="footer-explore">
+        <h2 id="footer-explore">Explore</h2>
+        <ul>
+          <li><a href="#rooms">Rooms and rates</a></li>
+          <li><a href="#stay">Inclusions</a></li>
+          <li><a href="#location">Location</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-madefor">
+        <h2 id="footer-madefor">Website made for</h2>
+        <ul>
+          <li><a href="#for-owners">Transient houses</a></li>
+          <li><a href="#for-owners">Small hotels</a></li>
+          <li><a href="#for-owners">Airbnb hosts</a></li>
+          <li><a href="#for-owners">Homestays</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h2>Your stay</h2>
+        <ul class="footer-facts">
+          <li><span>Check-in</span><strong>2:00 PM</strong></li>
+          <li><span>Check-out</span><strong>11:00 AM</strong></li>
+          <li><span>Quiet hours</span><strong>10 PM to 7 AM</strong></li>
+          <li><span>Rooms</span><strong>Good for 2, 4 or 6 pax</strong></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-contact">
+        <h2>Contact</h2>
+        <ul class="footer-facts">
+          <li><span>Messenger</span><strong>Added after owner approval</strong></li>
+          <li><span>Area</span><strong>Baguio City, Benguet</strong></li>
+          <li><span>Exact pin</span><strong>Sent once you agree on your stay</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Pine Haven Transient House. A web design portfolio concept by Ian Mendoza, not a real property: rooms, rates and policies are examples, and the illustrations are original artwork.</p>
+      <a class="btn btn-glass btn-small" href="#top">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+        Back to top
+      </a>
+    </div>
+  </div>
 </footer>
 
-<!-- ================= BOTTOM BAR (phones) =================
+<!-- =================== BOTTOM BAR (phones) ===================
      Like hotel apps: the price and the main action stay in reach of your thumb.
      It hides near the top of the page and when the inquiry form is on screen. -->
 <style>
@@ -798,7 +1083,7 @@ const SITE_CONFIG = {
     const label = document.createElement("label");
     label.htmlFor = input.id;
     const name = document.createElement("span"); name.className = "seg-name"; name.textContent = room.name.replace(/ (Room|Suite)$/, "");
-    const sub = document.createElement("span"); sub.className = "seg-sub"; sub.textContent = `${room.capacity} guests`;
+    const sub = document.createElement("span"); sub.className = "seg-sub"; sub.textContent = `${room.capacity} pax`;
     label.append(name, sub);
     picker.append(input, label);
   });
@@ -807,7 +1092,7 @@ const SITE_CONFIG = {
     const room = selectedRoom();
     picker.style.setProperty("--i", rooms.indexOf(room));
     $(".seg-pill").style.setProperty("--i", rooms.indexOf(room));
-    roomHint.textContent = `${room.name}: sleeps up to ${room.capacity}. Sample rate from ${peso(room.rate)} a night; the owner confirms your total.`;
+    roomHint.textContent = `${room.name}: good for up to ${room.capacity} pax. Sample rate from ${peso(room.rate)} a night for the whole room; the owner confirms your total.`;
     if (!guestsError.hidden) validateGuests();
   };
   const setRoom = (id) => { const input = $(`#room-${id}`); if (input) { input.checked = true; updateRoom(); } };
@@ -862,7 +1147,7 @@ const SITE_CONFIG = {
     const n = Number(raw);
     const show = (...nodes) => { guestsError.append(...nodes); guestsError.hidden = false; guests.setAttribute("aria-invalid", "true"); return { ok: false, focus: guests }; };
     const para = (text) => { const p = document.createElement("p"); p.textContent = text; return p; };
-    if (!Number.isInteger(n) || n < 1) return show(para("Enter the number of guests as a whole number, 1 or more."));
+    if (!Number.isInteger(n) || n < 1) return show(para("Enter the number of pax as a whole number, 1 or more."));
     const room = selectedRoom();
     if (n <= room.capacity) return { ok: true, count: n };
     const better = roomThatFits(n);
@@ -870,11 +1155,11 @@ const SITE_CONFIG = {
       const b = document.createElement("button");
       b.type = "button"; b.className = "btn btn-glass btn-small"; b.textContent = `Switch to the ${better.name}`;
       b.addEventListener("click", () => { setRoom(better.id); validateGuests(); $(`#room-${better.id}`).focus(); });
-      return show(para(`The ${room.name} sleeps up to ${room.capacity}. For ${n} guests, the ${better.name} fits (sleeps ${better.capacity}).`), b);
+      return show(para(`The ${room.name} is good for up to ${room.capacity} pax. For ${n} pax, the ${better.name} fits (good for ${better.capacity}).`), b);
     }
     const a = document.createElement("a");
     a.href = "#contact"; a.className = "btn btn-glass btn-small"; a.textContent = "See contact options";
-    return show(para(`Our largest room, the ${largestRoom.name}, sleeps ${largestRoom.capacity}. For ${n} guests, ask the owner about booking more than one room.`), a);
+    return show(para(`Our largest room, the ${largestRoom.name}, is good for ${largestRoom.capacity} pax. For ${n} pax, ask the owner about booking more than one room.`), a);
   };
 
   /* ---------- The message ---------- */
@@ -886,7 +1171,7 @@ const SITE_CONFIG = {
     } else {
       lines.push("Dates: not set yet. Which dates are open?");
     }
-    if (n) lines.push(`Guests: ${n}`);
+    if (n) lines.push(`Guests: ${n} pax`);
     lines.push("", dates.checkIn ? "Is the room available for these dates, and what would the total be?" : "Could you tell me the rate and which dates are available?");
     if (notes.value.trim()) lines.push("", notes.value.trim());
     lines.push("", nameInput.value.trim() ? `Thank you,\n${nameInput.value.trim()}` : "Thank you!");
@@ -934,8 +1219,8 @@ const SITE_CONFIG = {
 
     const items = [];
     const addItem = (label, text, href, external) => {
-      const li = document.createElement("li");
-      const span = document.createElement("span"); span.className = "contact-label"; span.textContent = label;
+      const li = document.createElement("li"); li.className = "contact-card";
+      const span = document.createElement("h3"); span.textContent = label;
       const link = document.createElement("a"); link.href = href; link.textContent = text;
       if (external) { link.target = "_blank"; link.rel = "noopener"; }
       li.append(span, link); items.push(li);
@@ -945,9 +1230,9 @@ const SITE_CONFIG = {
     if (live.phone) addItem("Phone", live.phone, "tel:" + live.phone.replace(/[^\d+]/g, ""), false);
     if (live.email) addItem("Email", live.email, "mailto:" + live.email, false);
     const contactLive = $("#contact-live");
-    $("#contact-demo").hidden = true;
+    document.querySelectorAll(".contact-demo-only").forEach((el) => { el.hidden = true; });
     if (items.length) { contactLive.replaceChildren(...items); }
-    else { const li = document.createElement("li"); li.textContent = "Contact details are being set up. Please check back soon."; contactLive.replaceChildren(li); }
+    else { const li = document.createElement("li"); li.className = "contact-card"; li.textContent = "Contact details are being set up. Please check back soon."; contactLive.replaceChildren(li); }
     contactLive.hidden = false;
 
     const directions = $("[data-directions]");

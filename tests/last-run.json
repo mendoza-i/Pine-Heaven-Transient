@@ -135,6 +135,26 @@
   "detail": ""
  },
  {
+  "name": "'For owners' section names transient houses, small hotels, Airbnb hosts and homestays",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "header and footer both link to the 'For owners' section",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "owner email is shown as text next to the Email me link",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "page title says transient house",
+  "pass": true,
+  "detail": ""
+ },
+ {
   "name": "noindex meta present",
   "pass": true,
   "detail": ""
@@ -217,7 +237,7 @@
  {
   "name": "room hint shows capacity and says the rate is a sample",
   "pass": true,
-  "detail": "Family Room: sleeps up to 4. Sample rate from \u20b12,600 a night; the owner confirms your total."
+  "detail": "Family Room: good for up to 4 pax. Sample rate from \u20b12,600 a night for the whole room; the owner confirms your total."
  },
  {
   "name": "+ button counts up from empty (1, 2, 3)",
@@ -277,7 +297,7 @@
  {
   "name": "too many guests: explains and suggests a room that fits",
   "pass": true,
-  "detail": "The Couple Room sleeps up to 2. For 3 guests, the Family Room fits (sleeps 4).Switch to the Family Room"
+  "detail": "The Couple Room is good for up to 2 pax. For 3 pax, the Family Room fits (good for 4).Switch to the Family Room"
  },
  {
   "name": "'Switch to' changes the room and clears the error",
@@ -320,7 +340,7 @@
   "detail": ""
  },
  {
-  "name": "guests, notes and name included",
+  "name": "guests (pax), notes and name included",
   "pass": true,
   "detail": ""
  },
@@ -375,6 +395,41 @@
   "detail": ""
  },
  {
+  "name": "FAQ answer opens when tapped",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "FAQ explains rates are per room, not per head",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "FAQ says nothing is paid on the website",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "contact shows Messenger and call cards as pending in demo (no fake numbers)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "every footer link points to a real section",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "Back to top returns to the very top",
+  "pass": true,
+  "detail": "scrollY=49"
+ },
+ {
+  "name": "footer has brand, Explore, Your stay and Contact columns",
+  "pass": true,
+  "detail": ""
+ },
+ {
   "name": "[Pacific/Kiritimati] message dates match what was picked",
   "pass": true,
   "detail": ""
@@ -392,7 +447,7 @@
  {
   "name": "keyboard reaches nav, rooms, directions and every form control",
   "pass": true,
-  "detail": "Pine Haven | Rooms | What\u2019s included | Location | Contact | Ask about dates | See the rooms | Ask about your dates | room-list | Ask about this room | Ask about this room | Ask about this room | Get directions | room-couple | checkin | checkin | checkin | checkin | checkout | checkout | checkout | checkout | guests-minus | guests | guests-plus | name | notes | Write my message"
+  "detail": "Pine Haven | Rooms | Inclusions | Location | FAQ | Contact | For owners | Ask about dates | See rooms and rates | Ask about your dates | room-list | Ask about this room | Ask about this room | Ask about this room | Get directions | room-couple | checkin | checkin | checkin | checkin | checkout | checkout | checkout | checkout | guests-minus | guests | guests-plus | name | notes | Write my message"
  },
  {
   "name": "every keyboard stop shows a visible focus ring",

@@ -99,6 +99,13 @@ with sync_playwright() as p:
 
     check("no top demo banner", page.locator(".demo-banner").count() == 0)
     check("footer says it's a portfolio concept", "portfolio concept" in page.text_content(".site-footer"))
+    owners = page.text_content("#for-owners")
+    check("'For owners' section names transient houses, small hotels, Airbnb hosts and homestays",
+          all(k in owners for k in ["Transient houses", "Small hotels", "Airbnb hosts", "Homestays"]))
+    check("header and footer both link to the 'For owners' section",
+          page.locator(".nav-list a[href='#for-owners']").count() == 1 and page.locator(".site-footer a[href='#for-owners']").count() == 4)
+    check("owner email is shown as text next to the Email me link", "ianmendoza590@gmail.com" in owners and page.locator("#for-owners a[href^='mailto:ianmendoza590@gmail.com']").count() == 1)
+    check("page title says transient house", "Transient House" in page.title())
     check("noindex meta present", page.get_attribute("meta[name=robots]", "content").startswith("noindex"))
     check("check-in can't be set before today", page.get_attribute("#checkin", "min") == iso(today))
 
@@ -133,7 +140,7 @@ with sync_playwright() as p:
     pill = page.evaluate("getComputedStyle(document.querySelector('.seg-pill')).transform")
     check("guest can change the room; the pill slides to it", room_of(page) == "family" and pill not in ("none", "matrix(1, 0, 0, 1, 0, 0)"), pill)
     hint = page.text_content("#room-hint")
-    check("room hint shows capacity and says the rate is a sample", "sleeps up to 4" in hint and "Sample rate" in hint, hint)
+    check("room hint shows capacity and says the rate is a sample", "good for up to 4 pax" in hint and "Sample rate" in hint, hint)
 
     # Stepper
     page.fill("#guests", "")
@@ -165,7 +172,7 @@ with sync_playwright() as p:
     # Guests vs room size
     fill_form(page, "couple", "", "", "3")
     gerr = page.text_content("#guests-error")
-    check("too many guests: explains and suggests a room that fits", "sleeps up to 2" in gerr and "Family Room fits" in gerr, gerr)
+    check("too many guests: explains and suggests a room that fits", "good for up to 2 pax" in gerr and "Family Room fits" in gerr, gerr)
     page.click("#guests-error button")
     check("'Switch to' changes the room and clears the error", room_of(page) == "family" and page.is_hidden("#guests-error"))
     fill_form(page, "family", "", "", "9")
@@ -183,7 +190,7 @@ with sync_playwright() as p:
     check("valid inputs write the message", page.is_visible("#preview-ready") and "Family Room" in msg)
     check("exact check-in date, no day shift", f"Check-in: {wd}, {d1.day} {d1.strftime('%b')} {d1.year}" in msg, msg.splitlines()[2])
     check("check-out date and 2 nights", f"{d3.day} {d3.strftime('%b')} {d3.year} (2 nights)" in msg)
-    check("guests, notes and name included", "Guests: 4" in msg and "after 9 PM" in msg and "Ana" in msg)
+    check("guests (pax), notes and name included", "Guests: 4 pax" in msg and "after 9 PM" in msg and "Ana" in msg)
     check("the whole message shows without scrolling the box", page.evaluate("(() => { const t = document.getElementById('message'); return t.scrollHeight <= t.clientHeight + 2; })()"))
 
     body = page.inner_text("body").lower() + msg.lower()
@@ -206,6 +213,25 @@ with sync_playwright() as p:
     page.click(".directions summary")
     check("demo directions: no map pin, explains why", "no real place" in page.text_content(".directions details") and page.locator("a[href*='map']").count() == 0)
     check("no JS errors during the journey", not errors, "; ".join(errors))
+
+    # FAQ, contact and footer
+    fresh(page)
+    page.click("#faq summary >> nth=0"); page.wait_for_timeout(600)
+    check("FAQ answer opens when tapped", page.is_visible("#faq .faq-item >> nth=0 >> .faq-answer"))
+    check("FAQ explains rates are per room, not per head", "Per room, per night" in page.text_content("#faq"))
+    check("FAQ says nothing is paid on the website", "Nothing is paid on this website" in page.text_content("#faq"))
+    check("contact shows Messenger and call cards as pending in demo (no fake numbers)",
+          page.locator("#contact .pending").count() == 2 and not re.search(r"\+?63\s?9\d{2}|09\d{9}", page.inner_text("#contact")))
+    links = page.evaluate("[...document.querySelectorAll('.site-footer a[href^=\"#\"]')].map(a => a.getAttribute('href'))")
+    missing = [h for h in links if h != "#top" and not page.locator(h).count()]
+    check("every footer link points to a real section", len(links) >= 6 and not missing, ", ".join(missing))
+    page.click(".site-footer >> text=Back to top")
+    try:
+        page.wait_for_function("window.scrollY < 50", timeout=5000); back_ok = True
+    except Exception:
+        back_ok = False
+    check("Back to top returns to the very top", back_ok, f"scrollY={page.evaluate('window.scrollY')}")
+    check("footer has brand, Explore, Your stay and Contact columns", all(t in page.inner_text(".site-footer") for t in ["Pine Haven", "Explore", "Your stay", "Contact", "Back to top", "Website made for"]))
     ctx.close()
 
     # ---------------- Time zones ----------------
@@ -220,7 +246,7 @@ with sync_playwright() as p:
     # ---------------- Keyboard (desktop) ----------------
     ctx = browser.new_context(viewport={"width": 1440, "height": 900}); page = ctx.new_page(); fresh(page)
     seen, no_ring = [], []
-    for _ in range(45):
+    for _ in range(90):
         page.keyboard.press("Tab")
         info = page.evaluate("""() => { const e = document.activeElement; const s = getComputedStyle(e);
             let ring = s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2;
@@ -229,7 +255,7 @@ with sync_playwright() as p:
         if info["tag"] == "BODY": break
         seen.append(info["label"])
         if not info["ring"]: no_ring.append(info["label"])
-    need = ["Rooms", "Ask about this room", "Get directions", "room-couple", "checkin", "checkout", "guests-minus", "guests", "guests-plus", "name", "notes", "Write my message"]
+    need = ["Rooms", "Ask about this room", "Get directions", "room-couple", "checkin", "checkout", "guests-minus", "guests", "guests-plus", "name", "notes", "Write my message", "Is the rate per room", "Back to top"]
     check("keyboard reaches nav, rooms, directions and every form control", all(any(x == s or x in s for s in seen) for x in need), " | ".join(seen[:30]))
     check("every keyboard stop shows a visible focus ring", not no_ring, ", ".join(no_ring))
     page.focus("#room-couple"); page.keyboard.press("ArrowRight")
@@ -317,7 +343,7 @@ with sync_playwright() as p:
     c = browser.new_context(); pg = c.new_page(); fresh(pg)
     mismatch = pg.evaluate("""() => [...document.querySelectorAll('.room')].filter(r =>
         r.querySelector('.rate-amount').textContent.replace(/[^0-9]/g, '') !== r.dataset.rate ||
-        r.querySelector('.facts li').textContent.trim() !== 'Sleeps ' + r.dataset.capacity ||
+        r.querySelector('.facts li').textContent.trim() !== 'Good for ' + r.dataset.capacity + ' pax' ||
         r.querySelector('h3').textContent.trim() !== r.dataset.name).map(r => r.dataset.room)""")
     check("each card's visible price, size and name match its data- attributes", not mismatch, ", ".join(mismatch))
     c.close()
